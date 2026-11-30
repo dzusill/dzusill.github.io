@@ -66,6 +66,17 @@ The name is split at the **last** underscore, so `enchanted_book_bane_of_arthrop
 
 > Older builds also mis-cased these names — `Enchanted Book (lure Ii)` instead of `Enchanted Book (Lure II)`, and a lowercase `(extended)` on potions. The first start after updating fixes them in `items.yml` once, but only names still exactly as they were seeded; any name you've edited is left alone.
 
+## Newer Minecraft items (26.x)
+
+Items added after 1.21.11 ship in a separate list, `prices_26_x.yml`, with the same format: 134 entries covering wool and concrete stairs and slabs, the poplar wood set and coloured poplar leaves, cushions, the sulfur and cinnabar stone families, straw bed, and a few new plants. Prices follow the recipe of the base item each one is made from. For example, wool stairs cost 1.5× that colour's wool and slabs cost 0.5×, and poplar is priced like oak. The `from:` key on each entry names that base item. It is informational only. Spawn eggs and explorer maps are left out.
+
+Unlike the first-run seed, this list is merged into an **existing** pool:
+
+- On startup, every id from `prices_26_x.yml` that `items.yml` doesn't have yet is added. `seed.price-multiplier`, `default-stock` and `default-per-player-limit` apply as usual. Existing items are never touched.
+- After the merge, the file name is stored under `seeded-packs` in [data.yml](/plugins/drotatingshop/configuration/data/), so items you delete later stay deleted.
+- The file is only marked as merged if **every** entry resolved. If your server is still on an older version, the 26.x items are skipped, and they are added on the first start after you upgrade.
+- `/dshop seed` merges it as well.
+
 After the first seed, the live pool is [items.yml](/plugins/drotatingshop/configuration/items/) — edit prices there. `prices_1_21.yml` is only consulted by the seed.
 
 ## Re-seed from scratch

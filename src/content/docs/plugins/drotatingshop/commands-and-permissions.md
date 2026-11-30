@@ -8,7 +8,7 @@ description: "Commands are registered at runtime by DzusillCore — there are no
 | Command | Permission | Description |
 |---|---|---|
 | `/market` | `drotatingshop.use` | Open the rotating shop. The name is set by `shop.command` in [config.yml](/plugins/drotatingshop/configuration/config/) — `market` is the default. Refused while the market is [closed](/plugins/drotatingshop/features/opening-hours/). |
-| `/dshop seed` | `drotatingshop.admin` | Load the bundled [1.21 price list](/plugins/drotatingshop/configuration/default-prices/) into the pool (skips ids that already exist). |
+| `/dshop seed` | `drotatingshop.admin` | Load the bundled [price lists](/plugins/drotatingshop/configuration/default-prices/) (1.21 + newer 26.x items) into the pool (skips ids that already exist). |
 | `/dshop additem <price> <stock> [limit]` | `drotatingshop.admin` | Add the item in your hand to the pool. `stock`/`limit` use `-1` for unlimited; `limit` defaults to `-1`. |
 | `/dshop removeitem <id>` | `drotatingshop.admin` | Remove an item from the pool (tab-completes ids). |
 | `/dshop list [page]` | `drotatingshop.admin` | List the pool (prices, stock, limits), **paginated** with clickable `[◀ Prev] [Next ▶]`. Page size = `shop.list-page-size` (default 20). |
