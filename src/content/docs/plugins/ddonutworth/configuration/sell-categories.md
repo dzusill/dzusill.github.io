@@ -81,6 +81,18 @@ counts as an ore, not a building block.
 A more *specific* key always beats category order, though: an MMOItems sword lands in whichever category
 claims `mmoitems:*`, even if an earlier category claims `*_SWORD`.
 
+### Coverage of dRotatingShop's items
+
+Since 1.0.4 the shipped `matches` lists cover every item dRotatingShop 1.4.0 seeds, including the
+Minecraft 26.x ones (cushions, poplar wood, shelves, boats, sulfur and cinnabar stone, golden dandelion,
+red shrub). An item no category claims still sells, but at the base price with no category multiplier,
+and it is missing from the prices-GUI category filters. A small set is left out on purpose: structure
+and archaeology loot (pottery sherds, banner patterns, music discs, trial keys), minecarts, survival-
+unobtainable blocks, and crafted odds and ends such as paper, sticks, maps and item frames.
+
+Because `matches` is never merged into an existing file, a server that installed an older version keeps
+its old lists after an update. Add the new patterns by hand; the release notes list them.
+
 ## The progress layout
 
 Each row is **nine tokens**, one per inventory slot:
