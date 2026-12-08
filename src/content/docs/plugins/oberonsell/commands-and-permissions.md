@@ -162,6 +162,7 @@ One node per feature, so a rank can carry individual features.
 | `oberonsell.history` | everyone | Own sell history |
 | `oberonsell.history.others` | op | Anyone's sell history |
 | `oberonsell.selltop` | everyone | `/selltop` |
+| `oberonsell.selltop.exempt` | nobody | Keeps the holder off `/selltop` and the top/position placeholders. Not granted by `oberonsell.*` — see [Sell Leaderboard](/plugins/oberonsell/features/sell-leaderboard/#keeping-staff-off-the-board) |
 | `oberonsell.multipliers` | everyone | Multiplier pages |
 | `oberonsell.toggleworth` | everyone | `/toggleworth` |
 | **`oberonsell.autosell`** | **nobody** | `/sell auto`, and being auto-sold for |
@@ -170,7 +171,7 @@ One node per feature, so a rank can carry individual features.
 | `oberonsell.sellaxe` | op | `/sellaxe` — handing axes out |
 | `oberonsell.admin` | op | `/oberonsell` and its subcommands |
 | `oberonsell.admin.reset` | op | `resethistory`, `resetmultiplier` |
-| `oberonsell.*` | op | All of the above except `oberonsell.sellall.noconfirm` |
+| `oberonsell.*` | op | All of the above except `oberonsell.sellall.noconfirm` and `oberonsell.selltop.exempt` |
 
 `oberonsell.autosell` is checked on every pickup as well as on the toggle, so revoking it stops an
 already-opted-in player from being auto-sold for.

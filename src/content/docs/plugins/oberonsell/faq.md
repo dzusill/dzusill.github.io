@@ -207,6 +207,18 @@ Every one reads a single in-memory snapshot rather than querying, because a hund
 couple of hundred placeholders in one render. The snapshot refreshes on a TTL and after a sale, so the
 board can trail a sale by a second or two — that is deliberate, and cheaper than rebuilding per sale.
 
+### Can staff be kept off the leaderboard?
+
+Yes — grant `oberonsell.selltop.exempt`. They still sell normally; they just are not ranked, and the ranks
+below them close up. It is not part of `oberonsell.*`. See
+[Keeping staff off the board](/plugins/oberonsell/features/sell-leaderboard/#keeping-staff-off-the-board).
+
+### Do SmartSpawner sales count toward `/selltop`?
+
+Yes, when SmartSpawner is installed — at the amount SmartSpawner paid, with no OberonSell multiplier on top.
+`integrations.smartspawner.count-in-selltop: false` turns it off. See
+[SmartSpawner sales](/plugins/oberonsell/features/sell-leaderboard/#smartspawner-sales).
+
 ### Is there an `/oberonsell doctor`?
 
 Yes. It reports config settings whose effective value differs from what you wrote, which hooks answered,

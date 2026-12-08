@@ -13,7 +13,10 @@ The multi-channel presentation rig — see [Announcements](/plugins/oberondonati
 | `min-amount` | Purchases below this are recorded but not announced |
 | `anonymous-name` | Shown instead of the donor's name when they decline consent |
 | `package-separator` | Joins multiple package names in `{product}` / `{packages}` |
-| `chat-line-max-chars` | Wraps a chat line at this many visible characters; `0` disables wrapping |
+| `chat-width-px` | Wraps chat lines to this many pixels of the client's chat (default `320`, vanilla's chat width), the face art taken off first; `0` falls back to `chat-line-max-chars` (since 1.0.2) |
+| `chat-line-max-chars` | **Legacy**, used only when `chat-width-px` is `0`: wraps a chat line at this many visible characters; `0` disables wrapping |
+| `max-product-lines` | Most chat lines one checkout's package list may take (default `2`); beyond that whole names are dropped for `product-more`. `0` never shortens (since 1.0.2) |
+| `product-more` | Stands in for the package names left out, `{count}` = how many (default `'+{count} more'`) |
 | `player-head-hover` | Master switch for `{player_head}` resolving a real skin at all |
 | `player-head-style` | `pixels` (8×8 face art) or `icon` (native one-character head) — see [The Donor's Head in Chat](/plugins/oberondonations/features/player-heads/) |
 | `player-head-pixel` | The character drawn per skin pixel, `pixels` style only |

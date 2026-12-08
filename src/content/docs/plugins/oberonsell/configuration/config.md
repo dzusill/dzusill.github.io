@@ -408,6 +408,23 @@ Money columns are `TEXT`, not `DECIMAL`. SQLite's `DECIMAL` is an alias for `NUM
 floating-point `REAL` — and a lifetime total large enough to matter would quietly lose its cents. The
 leaderboard therefore narrows with a numeric cast and decides the exact order in Java.
 
+## integrations
+
+```yaml
+integrations:
+  smartspawner:
+    count-in-selltop: true
+```
+
+With [SmartSpawner](/plugins/oberonsell/features/sell-leaderboard/#smartspawner-sales) installed, its own spawner sales are
+added to the seller's lifetime totals, so they count toward `/selltop`, `%oberonsell_top_*%` and
+`%oberonsell_sold_*%`. The amount is what SmartSpawner paid, its multipliers included; OberonSell's are not
+applied and nothing is paid twice. `false` stops counting them. Applies on `/oberonsell reload`; does nothing
+without SmartSpawner.
+
+The permission `oberonsell.selltop.exempt` is the other leaderboard switch — see
+[Keeping staff off the board](/plugins/oberonsell/features/sell-leaderboard/#keeping-staff-off-the-board).
+
 ## blacklisted-worlds
 
 ```yaml

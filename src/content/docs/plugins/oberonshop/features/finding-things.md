@@ -36,12 +36,14 @@ search:
 
 `input` picks how you are asked to type:
 
-- **dialog** — the client-side text box on 1.21.6+. Better than the alternatives: it does not close the
-  world, it validates length, and cancelling is unambiguous.
+- **dialog** — the client-side text box on 1.21.6+, drawn by OberonShop itself (no extra plugin). Better
+  than the alternatives: it does not close the world, it validates length, and cancelling is unambiguous.
+  Players who cannot see one — Bedrock, older clients through ViaVersion — get the sign, then chat.
+- **auto** — the same as dialog.
+- **sign** — a sign editor. The sign is drawn for that one player only and buried under the ground where
+  they cannot see it; the real block comes back the moment they are done. Uses Paper's own API (1.21.5+),
+  no ProtocolLib. You type on the first line; `sign-lines` are the three under it.
 - **chat** — type a line. Works everywhere.
-- **auto** — a dialog where the client supports one, chat otherwise.
-- **sign** — *not implemented*; falls back to chat and logs one line saying so. On 1.21.6+ a dialog is
-  better than a sign editor anyway.
 
 Closing or cancelling the input drops the pending search immediately rather than firing it later against
 a menu that has moved on.

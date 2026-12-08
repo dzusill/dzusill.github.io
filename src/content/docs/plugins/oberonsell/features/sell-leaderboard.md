@@ -15,8 +15,12 @@ replies with `top.empty` instead of opening an empty menu.
 
 ## What it ranks
 
-Every player record in `playerdata.yml`, not just the ones currently online. A player is on the board if
-they have earned anything **or** sold anything; rows worth nothing and holding nothing are left off.
+Every player record in the player store (SQLite by default, or `playerdata.yml`), not just the ones
+currently online. A player is on the board if they have earned anything **or** sold anything; rows worth
+nothing and holding nothing are left off.
+
+What counts is a player's lifetime total: everything sold through OberonSell, plus — when
+[SmartSpawner](#smartspawner-sales) is installed — what they sold from their spawners.
 
 Ties break in this order: money, then items sold, then name (case-insensitively). Money is compared exactly
 rather than as a `double`, so two players a cent apart at the top of a long-running board do not collapse
@@ -67,12 +71,51 @@ bottom row.
 > `{money}` is already formatted by your economy plugin and may include its currency symbol. The shipped
 > lore writes a `$` in front of it; drop that if your economy adds one of its own.
 
+## Keeping staff off the board
+
+Grant `oberonsell.selltop.exempt` to anyone who should not be ranked — staff, the owner, a test account:
+
+```
+lp group admin permission set oberonsell.selltop.exempt true
+```
+
+- They are left out of `/selltop` and every `%oberonsell_top_*%`, `%oberonsell_page_*%` and
+  `%oberonsell_position_*%` placeholder, on both boards (money and items).
+- The ranks below them close up: if the owner was #1, the player who was #2 is now #1.
+- Their own `%oberonsell_position_money%` renders as `leaderboard.empty-value` (blank by default);
+  `%oberonsell_position_raw_money%` is `0`.
+- Nothing else changes. They sell, earn, keep their history and multipliers, and `%oberonsell_sold_total%`
+  still shows their own total.
+
+The node is off by default and is **not** part of `oberonsell.*`, so an op or an admin rank holding the
+wildcard stays on the board unless you grant it by name. A permission plugin's own `*` (LuckPerms) does match
+it, as it matches every node.
+
+The board is built in the background and includes offline players, so the permission is read while the
+player is online — on join, on quit, once a minute and on every sale — and remembered with their record. A
+node granted or revoked mid-session therefore applies within a minute plus the board's refresh; an offline
+player keeps whatever they had when they last left.
+
+## SmartSpawner sales
+
+With [SmartSpawner](https://modrinth.com/plugin/smart-spawner-plugin) installed, selling a spawner's loot from
+its own menu counts toward `/selltop` and the placeholders too. Nothing to set up; turn it off with
+`integrations.smartspawner.count-in-selltop: false` in [`config.yml`](/plugins/oberonsell/configuration/config/).
+
+- The amount counted is exactly what SmartSpawner paid, its own multipliers included. OberonSell's
+  multipliers are **not** applied on top, and nothing is paid twice.
+- The items sold count toward the items board.
+- Each sale adds one line to `/sellhistory`, shown as *Zombie Spawner*, *Skeleton Spawner* and so on.
+- These sales do **not** advance the [sell multiplier](/plugins/oberonsell/features/sell-multipliers/) ladders — those are earned by
+  selling through OberonSell.
+- A sale another plugin cancels is not counted.
+
 ## Placeholders
 
-There are **no** sell-leaderboard placeholders yet. `%oberonsell_top_*%` is not implemented — the ranking
-exists only as the `/selltop` menu. See [Placeholders](/plugins/oberonsell/placeholders/).
+The whole board is also available as `%oberonsell_top_*%`, `%oberonsell_page_*%` and
+`%oberonsell_position_*%` placeholders. See [Placeholders](/plugins/oberonsell/placeholders/).
 
 ## Storage
 
-The board is read from the YAML player store. There is no SQL backend, so it ranks the players on this
-server only. See [`storage`](/plugins/oberonsell/configuration/config/#storage).
+The board is read from whichever player store is live — SQLite by default, or `playerdata.yml`. See
+[`storage`](/plugins/oberonsell/configuration/config/#storage).

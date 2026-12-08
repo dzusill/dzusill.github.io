@@ -91,13 +91,18 @@ Nesting goes five deep before the loop guard stops it. Potions reach four.
 |---|---|
 | `material` | Swaps the item |
 | `potion-form` | `normal`, `splash` or `lingering` — swaps the material for you |
-| `potion-effect`, `potion-amplifier`, `potion-duration` | Potion data. Amplifier 0 is level I; duration is in seconds |
+| `potion-type` | Swaps the vanilla potion (`healing`, `long_strength`, ...). It replaces an inherited `potion-effect`, and a `potion-effect` here replaces an inherited `potion-type`. |
+| `potion-effect`, `potion-amplifier`, `potion-duration` | Potion data. Amplifier 0 is level I; duration is in seconds. `effect`, `amplifier` and `duration` (the names a product uses) work here too; if both spellings are set, the `potion-` one wins |
 | `firework-power` | Flight duration |
 | `enchant` | Adds enchantments, as a list or a map |
 | `displayname`, `lore`, `amount` | Overrides the product's |
 | `custom-model-data`, `glow` | Cosmetic |
 | `custom-item` | Swaps in a third-party plugin's item — see [Custom Items](/plugins/oberonshop/features/custom-items/) |
 | `commands` | For a perk: what this choice runs. Commands accumulate down the whole path |
+
+Any other key under `apply:` is ignored, and `/adminshop doctor` lists it as
+`'X' is not something apply: can change; it is ignored`, so a typo such as `amplifer: 1` shows up there
+instead of quietly giving a level I potion.
 
 ## Shorthands
 

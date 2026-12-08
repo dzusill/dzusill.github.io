@@ -58,6 +58,7 @@ does not need ProtocolLib since 1.2.0 — it uses Paper's own API. Only worth lo
 |---|---|
 | **PlaceholderAPI** | All `%oberonsell_*%` [placeholders](/plugins/oberonsell/placeholders/). Without it the plugin works fine — they just aren't registered |
 | **MMOItems / Oraxen / Nexo / ItemsAdder** | Readable price keys for their items. Not dependencies — see below |
+| **SmartSpawner** | Its spawner sales count toward `/selltop` and the leaderboard placeholders — see [Sell Leaderboard](/plugins/oberonsell/features/sell-leaderboard/#smartspawner-sales). Tested against 1.9.0 |
 
 ### About custom-item plugins
 

@@ -66,7 +66,8 @@ items:
 | `displayname` | Leave it as `''` to keep the vanilla name, translated by each player's own client. |
 | `lore` | A list of lines. |
 | `enchant` | A list of `id:level` strings, or a map. On an `ENCHANTED_BOOK` these become stored enchants, which is where the game looks. |
-| `effect`, `duration`, `amplifier` | Potion data. Duration in seconds; amplifier 0 is level I. |
+| `potion-type` | The vanilla potion, e.g. `strength`, `long_swiftness`, `strong_healing`. Works on `POTION`, `SPLASH_POTION`, `LINGERING_POTION` and `TIPPED_ARROW`. |
+| `effect`, `duration`, `amplifier` | Potion data. Duration in seconds; amplifier 0 is level I. When the three match a vanilla potion (Strength I for 8:00 is `long_strength`; a tipped arrow shows an eighth of the potion's time, a lingering potion a quarter) the item becomes that potion. Anything else stays a custom effect, tinted in the effect's colour. |
 | `firework-power` | Flight duration. |
 | `glow` | The enchanted shimmer, without an enchantment. |
 | `custom-model-data`, `item-flags`, `unbreakable` | Cosmetic. |

@@ -24,6 +24,8 @@ Set with `player-head-style` in `announcements.yml`:
 
   `player-head-pixel` chooses the character (`█` by default — try `██` for a squarer look, since most monospace glyphs render taller than they are wide). `player-head-text-row` picks which face row the first line of text lines up with (`3` by default, roughly the middle of the face). `player-head-gap` is what sits between the face and the text — plain MiniMessage, so it can carry its own colour, e.g. `'<gray>│ '`.
 
+  The text beside the face is wrapped to what is left of the chat width (`chat-width-px`, 320 px) after the face (eight `█` = 72 px), the gap and a small margin — 238 px by default — so the client never wraps a line a second time and drops its end under the face. A long package list is shortened to `max-product-lines` and `+N more` so the message ends inside the face's eight rows. See [announcements.yml](/plugins/oberondonations/configuration/announcements-yml/).
+
 - **`icon`** — Minecraft's own native inline head component, one character tall, sitting directly in the text wherever `{player_head}` appears in a line — like an emoji, not a block of art.
 
 Turning `player-head-hover: false` off entirely makes `{player_head}` behave exactly like `{player}` — no lookup, no download, just the name.

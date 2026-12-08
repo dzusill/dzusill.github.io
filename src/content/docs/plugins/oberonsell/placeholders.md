@@ -13,8 +13,8 @@ Identifier `oberonsell`. Registered only when PlaceholderAPI is installed, and t
 | `%oberonsell_worth_hand%` | Worth of one of the held item |
 | `%oberonsell_worth_hand_total%` | Worth of the whole held stack |
 | `%oberonsell_worth_inventory%` | Worth of everything in the player's inventory |
-| `%oberonsell_sold_total%` | Lifetime earnings from selling |
-| `%oberonsell_sold_items%` | Lifetime count of items sold |
+| `%oberonsell_sold_total%` | Lifetime earnings from selling (SmartSpawner sales included, when installed) |
+| `%oberonsell_sold_items%` | Lifetime count of items sold (likewise) |
 | `%oberonsell_worth_lore_enabled%` | `true` / `false` — whether worth lore is shown |
 | `%oberonsell_auto_sell_enabled%` | `true` / `false` — whether auto-sell is on |
 | `%oberonsell_multiplier_<category>%` | Multiplier earned in that category |
@@ -97,6 +97,10 @@ a different number from `leaderboard.page-size`, and one counter meaning two pag
 ```
 
 `position_raw` always answers with a number, so a menu doing arithmetic on it never has to strip a suffix.
+
+A player with `oberonsell.selltop.exempt` is not on the board at all: their `position` and `position_ordinal`
+render as `leaderboard.empty-value`, `position_raw` as `0`, and the ranks below them close up. See
+[Keeping staff off the board](/plugins/oberonsell/features/sell-leaderboard/#keeping-staff-off-the-board).
 
 ### Someone else, or a remembered target
 
