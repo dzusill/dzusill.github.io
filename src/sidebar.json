@@ -2322,6 +2322,10 @@
                 "slug": "plugins/oberonender/features/sounds"
               },
               {
+                "label": "Ender Chest Sharing",
+                "slug": "plugins/oberonender/features/share-preview"
+              },
+              {
                 "label": "Converters",
                 "slug": "plugins/oberonender/features/converters"
               }
