@@ -122,7 +122,8 @@ Two things about this queue matter:
 
 ### Re-scoring a season
 
-If the rules improve, a whole season can be recalculated from the original observations:
+If the rules improve, a whole season can be recalculated from the original observations (unless it was
+removed by a [hard reset](#hard-reset)):
 
 ```
 POST /api/v1/admin/faction-stats/seasons/<number>/requeue
@@ -130,6 +131,83 @@ POST /api/v1/admin/faction-stats/seasons/<number>/requeue
 
 Derived figures are cleared and rebuilt; the underlying event log is untouched. This is the
 mechanism behind "if a new trick is discovered next month, we recalculate the past".
+
+### Hard reset
+
+`/fa season reset` in game (see [Hard reset](/plugins/dfactions/features/statistics/#hard-reset-fa-season-reset))
+deletes the plugin's rows and then asks the website to delete its own. Two endpoints and one operator
+script do that work on the website side.
+
+> **Irreversible.** The hard reset deletes `StatEvent` rows, the append-only log that re-scoring
+> replays from. Afterwards `POST /api/v1/admin/faction-stats/seasons/<number>/requeue` has nothing
+> to replay for the wiped data. Take a `pg_dump` first; a restore is the only way back.
+
+| Endpoint | Auth | Used by |
+|---|---|---|
+| `POST /api/v1/factions/stats/reset` | Plugin key (`Authorization: Bearer <api-key>`, `X-Tenant-Slug`), plugin callers only; a bot key is rejected | The plugin, from `/fa season reset` |
+| `POST /api/v1/admin/faction-stats/reset` | Admin session with the `factionStats` **delete** permission | Staff, same body, same response |
+
+`factionStats` *delete* is a separate grant from the *read*/*update* that the review queue needs, so
+the role that reviews flags cannot reach it.
+
+Request body:
+
+```json
+{ "scope": "SEASON", "seasonNumber": 3, "includeFlatLeaderboard": false }
+```
+
+| Field | Rules |
+|---|---|
+| `scope` | `ALL` or `SEASON`. There is no `CURRENT` on the wire: the plugin sends its running season's number as `SEASON`. |
+| `seasonNumber` | Required for `SEASON` (integer >= 1), rejected for `ALL`. |
+| `includeFlatLeaderboard` | Default `false`. When `true`, also clears `LeaderboardEntry` and `PlayerStatsSnapshot` for the tenant. |
+
+The response is `200` with the exact per-table counts, not a `202`:
+
+```json
+{
+  "scope": "SEASON",
+  "seasonNumber": 3,
+  "deleted": { "StatFlag": 0, "KillPairStat": 12, "StatEvent": 4810, "StatSeason": 1 }
+}
+```
+
+An unknown season returns `404`. Everything is scoped to the tenant and runs in one transaction, so a
+failure part-way deletes nothing.
+
+| Scope | Tables cleared |
+|---|---|
+| `SEASON` | `StatFlag`, `KillPairStat`, `FactionValueSnapshot`, `StatEvent`, `PlayerSeasonStat`, `FactionSeasonStat` for that season, then the `StatSeason` row. `Faction` and `StatIngestBatch` are kept. |
+| `ALL` | The same, for every season, plus `StatIngestBatch`, `Faction` and every `StatSeason` row. |
+
+**`includeFlatLeaderboard` reaches into dPhalanx's data.** `LeaderboardEntry` and
+`PlayerStatsSnapshot` are owned by dPhalanx, not dFactions. The worker rebuilds the board from
+snapshots that the live server re-pushes every few minutes, so this empties `/leaderboards` for about
+a minute and then the numbers return. It is not a durable reset; reset the source data in dPhalanx
+for that.
+
+#### Operator script
+
+For a one-off wipe, or when the plugin cannot reach the API (empty `api-url`), run from the
+phalanx-mono repo root:
+
+```bash
+pnpm reset:faction-stats -- --local --tenant default                  # dry run
+pnpm reset:faction-stats -- --prod  --tenant default --confirm        # delete everything
+pnpm reset:faction-stats -- --prod  --tenant default --season 3 --confirm
+pnpm reset:faction-stats -- --prod  --tenant default --include-flat-leaderboard --confirm
+```
+
+| Flag | Behaviour |
+|---|---|
+| `--local` / `--prod` / `--database-url <url>` | **Exactly one is required; there is no default.** `--local` uses `DATABASE_URL` and refuses a managed host. `--prod` uses `DATABASE_URL_NEON`. |
+| `--tenant <slug>` | Required. Must match an existing tenant, otherwise the script stops rather than run unscoped. |
+| `--season <n>` | Only this season. Default: every season. |
+| `--include-flat-leaderboard` | Also clear the two dPhalanx tables. |
+| `--confirm` | Actually delete. **Without it the script is a dry run** that prints a per-table row count and writes nothing. |
+
+Always read the dry-run counts first. The banner shows the target host and database, never the
+connection string.
 
 ## How the ranking is computed
 

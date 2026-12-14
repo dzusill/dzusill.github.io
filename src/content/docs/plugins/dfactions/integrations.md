@@ -68,6 +68,19 @@ integrations:
 
 Coordinates chest/door protections with faction build rights.
 
+## ChestSort / dChestSort
+
+```yaml
+integrations:
+  chestsort:
+    enabled: true
+```
+
+Makes `/f chest` sortable with ChestSort or dChestSort (sort on open and the ChestSort hotkeys); the
+sorted order is saved when the chest closes. dFactions marks the team chest through
+`ChestSortAPI.setSortable`, which both plugins ship. Read-only chest views are never sorted. No-op
+when neither plugin is installed.
+
 ## Phalanx Discord bridge
 
 Posts faction events to the phalanx-mono web API as structured JSON, which builds the Discord

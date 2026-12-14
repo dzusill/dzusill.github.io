@@ -4117,6 +4117,10 @@
                 "slug": "plugins/dfactions/integrations"
               },
               {
+                "label": "Developer API: Territory Access",
+                "slug": "plugins/dfactions/developer-api"
+              },
+              {
                 "label": "The Statistics Website",
                 "slug": "plugins/dfactions/website-statistics"
               },

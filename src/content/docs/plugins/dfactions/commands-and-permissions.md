@@ -154,10 +154,20 @@ All require `factions.admin` (or the specific child node).
 | `/fa stats reset <player> [field...] confirm` | `factions.cmd.stats.reset` |
 | `/fa stats purge [field...] confirm` | `factions.cmd.stats.purge` |
 | `/fa season [info\|list\|end confirm]` | `factions.cmd.season` |
+| `/fa season reset <current\|all\|#n> [--with-flat-board] confirm` | `factions.cmd.season.reset` (`--with-flat-board` also needs `factions.cmd.season.reset.flatboard`) |
 | `/fa description` / `/fa motd <faction> <clear\|text>` | `factions.cmd.description.other` / `.motd.other` |
 | `/fa rename <faction> <new-name>` | `factions.cmd.rename.other` |
 | `/fa supplydrop` | `factions.admin` |
 | `/fa controlzone [start\|start here\|stop\|info]` | `factions.admin` |
+
+`/fa season reset` is a **hard reset that deletes rows** and cannot be undone — see
+[Hard reset](/plugins/dfactions/features/statistics/#hard-reset-fa-season-reset) before granting it. Example:
+
+```
+/fa season reset current confirm
+/fa season reset #3 confirm
+/fa season reset all --with-flat-board confirm
+```
 
 Admins can directly set or adjust (`set`/`add`/`remove`) any faction's level, XP, prestige rank,
 bank balance, kills/deaths/wars-won/wars-lost, description, MOTD, or name — bypassing normal
@@ -173,6 +183,18 @@ systems these override.
 
 `factions.cmd.stats.purge` is deliberately **not** included in `factions.admin`'s children — an
 irreversible all-players operation has to be granted on purpose.
+
+`factions.cmd.season.reset` and `factions.cmd.season.reset.flatboard` are likewise **not** included in
+`factions.admin`, and for a stronger reason: they delete rows, the event log included. Both default
+to `op`, but holding `factions.admin` does not grant them — set each one explicitly:
+
+```
+/lp group owner permission set factions.cmd.season.reset true
+/lp group owner permission set factions.cmd.season.reset.flatboard true
+```
+
+`factions.cmd.season.reset.flatboard` gates only the `--with-flat-board` flag, which asks the website
+to clear dPhalanx's flat leaderboard as well.
 
 Newer commands (`/f level`, `/f prestige`, `/f resources`, `/f shield`, `/f war`, `/f coords`,
 `/f near`, `/f player`, `/f ban`, `/f unban`, `/f unclaimall`) are available to all players and gated

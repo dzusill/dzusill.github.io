@@ -54,8 +54,16 @@ economy:
   bank:
     notify-deposits: true
     notify-withdrawals: true
-    notify-min-amount: 0   # only announce amounts of at least this much; 0 = every amount
+    notify-min-deposit: 10000   # only announce deposits of at least this much; 0 = every amount
+    notify-min-withdrawal: 0    # 0 = every withdrawal, so nobody drains the bank unseen
+    batch-window-seconds: 5     # merge a burst of clicks into one message + one history row
 ```
+
+Spam-clicking the `$1` button no longer prints a line per click: the first deposit (or withdrawal)
+is confirmed at once, the rest of the burst is summed — "Deposited 37.00 in total (37×)" — when the
+window closes, and `/f bank history` keeps one row with the total. The minimums apply to that total.
+Configs that still have the old single `notify-min-amount` keep using it for both until the new keys
+are added.
 
 Transfers between factions are not announced.
 

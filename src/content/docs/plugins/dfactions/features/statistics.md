@@ -194,6 +194,74 @@ A purge touches the **current season only**. All-time faction counters (`/f top 
 `factions.cmd.stats.purge` is deliberately **not** granted by `factions.admin`. An irreversible
 all-players operation has to be handed out on purpose.
 
+Need the rows gone rather than zeroed? That is a different command with different consequences — see
+[Hard reset](#hard-reset-fa-season-reset).
+
+## Hard reset (`/fa season reset`)
+
+```
+/fa season reset <current|all|#n> [--with-flat-board] confirm
+```
+
+Permission `factions.cmd.season.reset` (plus `factions.cmd.season.reset.flatboard` for
+`--with-flat-board`). Neither is part of `factions.admin` — grant them on purpose.
+
+> **This deletes rows. It cannot be undone.** `/fa stats purge` zeroes counters and keeps the
+> append-only event log, so history can still be recomputed. A hard reset removes the event log
+> itself, which means the wiped data can **never be re-scored again**, in game or on the website
+> (`POST /api/v1/admin/faction-stats/seasons/<number>/requeue` has nothing left to replay). Take a
+> backup of `plugins/dFactions/data/` first.
+
+| Scope | What is deleted | What survives |
+|---|---|---|
+| `current` | The running season's event log and player/faction season stats. The season keeps running. | All-time faction counters (`/f top kills`, `/f top wars`), bounties, the season row itself. |
+| `#n` (e.g. `#3`, or just `3`) | A past season outright: its event log, season stats **and the season row**. | All-time faction counters, bounties, every other season. |
+| `all` | Every season, the whole event log, the push watermark, the all-time faction counters behind `/f top kills` and `/f top wars` (kills, deaths, wars won/lost), and every bounty pool. Season 1 starts afterwards. | Factions themselves: claims, bank, levels, prestige, relations and warps are not touched. |
+
+`#n` refuses the number of the season that is running and points you at `current`. An unknown number
+is refused too. `current` needs `factions.seasons.enabled`; with seasons off, use `all`.
+
+> **Bounty money is burned, not refunded.** `all` destroys every open bounty pool with no payout and
+> no refund entry. This deliberately bypasses `bounties.economy.on-season-end: REFUND`, which only
+> governs an ordinary season rollover. Players who put money on a head do not get it back.
+
+**Two-stage confirm.** Without `confirm` you get a summary of the damage and a **30-second** window.
+The confirmation is bound to the exact arguments you previewed, flag included: previewing `current`
+and then confirming `all`, or previewing without `--with-flat-board` and confirming with it, is
+rejected as expired. The deletes run off the server thread.
+
+**The website is wiped too.** After the local delete the plugin calls the Phalanx API
+(`integrations.phalanx.stats.reset-path`, default `/api/v1/factions/stats/reset`) so the website's
+copy follows. Local always happens first, and the chat result says what happened on each side:
+
+- **Done** — local row counts, then the website's own per-table counts. A website count of `0 rows`
+  is normal on a server whose statistics push was never enabled.
+- **Not contacted** — `integrations.phalanx.enabled` is `false`, or `api-url` / `api-key` is empty.
+  The local wipe happened; nothing on the website changed.
+- **PARTIAL RESET** — the plugin deleted its rows but the website refused. The request is logged at
+  `WARNING` in the console with the exact URL and body so you can replay it by hand, or run the
+  operator script described in [The Statistics Website](/plugins/dfactions/website-statistics/#hard-reset).
+- **Failed** — the local wipe stopped part-way; the message lists what was already deleted.
+
+`current` and `#n` send the website the season number (the running season's, for `current`), so the
+website removes that season's rows. For `current` the website's season row goes too and is simply
+re-created by the next push.
+
+**`--with-flat-board`** also asks the website to clear `LeaderboardEntry` and `PlayerStatsSnapshot`,
+the flat `/leaderboards` page. Those tables belong to **dPhalanx**, not dFactions, and dPhalanx
+re-pushes live player snapshots every few minutes: the page empties for about a minute and then the
+balance, playtime, kills and deaths come straight back. It is not a durable reset — that has to
+happen in dPhalanx.
+
+```yaml
+integrations:
+  phalanx:
+    stats:
+      reset-path: '/api/v1/factions/stats/reset'
+```
+
+Every reset is written to the audit log (`season-reset`) with the per-table counts.
+
 ## Faction net worth
 
 Value is tracked incrementally, from the events that move it — spawners placed and broken, and
@@ -211,16 +279,27 @@ factions:
         'ANCIENT_DEBRIS': 12000.0
         'DIAMOND_BLOCK': 9000.0
       track-containers: true
+      reconcile-spawners: true
 ```
 
 Keys are `SPAWNER:<EntityType>` for spawners and a Bukkit material name otherwise. Anything not
 listed is worth zero and is not tracked at all, which is what keeps this cheap.
 
+**Spawners are kept exact with DonutSpawners.** With `reconcile-spawners` on and DonutSpawners
+installed, every sample (`sample-interval-minutes`, 30 by default) compares each faction's spawner
+worth with the spawners really standing on its claimed land — stack size × price, read from
+DonutSpawners' own data, no chunk scanning — and records the difference as a correction. A spawner
+removed in a way the events miss (a plugin GUI, WorldEdit, an explosion) therefore stops counting
+within two sample intervals; a gap is corrected only once it has survived a whole interval, so changes
+still on their way through the queue are never "corrected" twice. Unclaiming land with spawners on it
+moves their worth off the faction the same way. On upgrade, the spawner ledger is seeded from the
+event log, so drift from before the upgrade is corrected too.
+
 Each change is recorded with its item key. That is what makes the economy hard to inflate: a
 spawner handed to an ally produces a matching negative and positive entry with the same key
 moments apart, so the website nets them to zero instead of counting the value twice.
 
-> **This is a directional signal, not an audit.** Hoppers, droppers, dispensers, item frames, ender
+> **Container items are a directional signal, not an audit.** Hoppers, droppers, dispensers, item frames, ender
 > chests, `/give`, WorldEdit and other plugins move items without firing the events above, so the
 > number drifts. Being exact would require periodically scanning every claimed chunk, which is far
 > too heavy to run on a live server, so it is deliberately not done.
@@ -313,6 +392,7 @@ integrations:
     stats:
       enabled: false
       event-path: '/api/v1/factions/stat-events'
+      reset-path: '/api/v1/factions/stats/reset'   # used only by /fa season reset
       push-interval-seconds: 30
       batch-size: 500
       max-backoff-seconds: 900
