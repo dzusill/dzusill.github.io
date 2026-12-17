@@ -34,6 +34,8 @@ const PLUGINS = [
   { slug: 'dfate',         name: 'dFate',         src: '../dFate/docs' },
   { slug: 'toolsnotifier', name: 'ToolsNotifier', src: '../ToolNotifier/docs' },
   { slug: 'dmobstats',     name: 'dMobStats',     src: '../dMobStats/docs' },
+  // Mob, block and fishing rewards paid in CleanCoins coins; sits beside the mob plugin it complements.
+  { slug: 'dcustomdrops',  name: 'dCustomDrops',  src: '../dCustomDrops/docs' },
   // The dzusill-branded successors to the Oberon originals. Both are listed: the Oberon pages stay
   // for the servers still running them, and these document the rebuilt plugins, which have since
   // diverged (dLive gained saved links and the skin face; dAnnounce, its own preset library).
@@ -123,7 +125,7 @@ const SIDEBAR_ONLY = process.argv.includes('--sidebar-only');
 const CATEGORIES = [
   { label: '🛠️ Framework', plugins: ['dzusillcore', 'ddialogs'] },
   { label: '🌙 Oberon Suite', plugins: ['oberonutils', 'oberonchat', 'oberonannounce', 'oberondonations', 'oberontools', 'oberonenvoys', 'oberonafk', 'oberoncombat', 'oberonffa', 'oberonkits', 'oberonmsg', 'oberonstaff', 'oberonsentry', 'oberonantixray', 'oberonwhitelist', 'oberonkills', 'oberonmob', 'oberonstats', 'oberonender'] },
-  { label: '💰 Economy & Shops', plugins: ['dshop', 'drotatingshop', 'oberonshop', 'dsell', 'ddonutworth', 'dauctionfeed', 'oberonsell', 'ddonations', 'dgems', 'dstore', 'dlottery', 'blottery', 'dloyalityrewards'] },
+  { label: '💰 Economy & Shops', plugins: ['dshop', 'drotatingshop', 'oberonshop', 'dsell', 'ddonutworth', 'dcustomdrops', 'dauctionfeed', 'oberonsell', 'ddonations', 'dgems', 'dstore', 'dlottery', 'blottery', 'dloyalityrewards'] },
   { label: '⚔️ PvP & Combat', plugins: ['dfactions', 'dkilltracker', 'dbloodmoney', 'ddeathpenalty', 'dfate', 'dsupplydrops'] },
   { label: '🧭 Teleportation', plugins: ['warpgui', 'dhomegui'] },
   { label: '💬 Chat & Social', plugins: ['dnicks', 'dmentions', 'dlive', 'dannounce'] },
@@ -137,7 +139,7 @@ const PLUGIN_EMOJI = {
   dzusillcore: '🛠️', dstattrack: '📊', warpgui: '🧭', dhomegui: '🏠',
   dnicks: '🎨', dbloodmoney: '💰', toolsnotifier: '🔔', ddeathpenalty: '💀',
   dlottery: '🎰', drotatingshop: '🛒', dfactions: '⚔️', dkilltracker: '🗡️', dfate: '🔮',
-  ddonutworth: '🍩', ddialogs: '💬', blottery: '🍀', dmentions: '🙋', dauctionfeed: '🔨',
+  ddonutworth: '🍩', dcustomdrops: '🪙', ddialogs: '💬', blottery: '🍀', dmentions: '🙋', dauctionfeed: '🔨',
   dgems: '💎', dweblink: '🔗', dphalanx: '🌐', dstore: '🧾',
   oberonstats: '📈', oberonannounce: '📣', oberondonations: '💵', oberontools: '🪣', oberonsell: '🏷️',
   oberonshop: '🏪', oberonenvoys: '🪂', oberonafk: '⌛', oberoncombat: '🥊', oberonender: '📦', oberonkits: '🎒',

@@ -2992,6 +2992,108 @@
         ]
       },
       {
+        "label": "🪙 dCustomDrops",
+        "collapsed": true,
+        "items": [
+          {
+            "label": "📘 Introduction",
+            "slug": "plugins/dcustomdrops"
+          },
+          {
+            "label": "🚀 Getting Started",
+            "items": [
+              {
+                "label": "Requirements",
+                "slug": "plugins/dcustomdrops/getting-started/requirements"
+              },
+              {
+                "label": "Installation",
+                "slug": "plugins/dcustomdrops/getting-started/installation"
+              },
+              {
+                "label": "Quick Start",
+                "slug": "plugins/dcustomdrops/getting-started/quick-start"
+              },
+              {
+                "label": "Migrating from CustomDrops",
+                "slug": "plugins/dcustomdrops/getting-started/migrating-from-customdrops"
+              }
+            ]
+          },
+          {
+            "label": "✨ Features",
+            "items": [
+              {
+                "label": "Sources & Layering",
+                "slug": "plugins/dcustomdrops/features/sources-and-layering"
+              },
+              {
+                "label": "Drops & Pools",
+                "slug": "plugins/dcustomdrops/features/drops-and-pools"
+              },
+              {
+                "label": "Conditions",
+                "slug": "plugins/dcustomdrops/features/conditions"
+              },
+              {
+                "label": "Custom Items",
+                "slug": "plugins/dcustomdrops/features/custom-items"
+              },
+              {
+                "label": "Coins (CleanCoins)",
+                "slug": "plugins/dcustomdrops/features/coins"
+              },
+              {
+                "label": "Multipliers & Boosters",
+                "slug": "plugins/dcustomdrops/features/multipliers-and-boosters"
+              },
+              {
+                "label": "Anti-Farm Protection",
+                "slug": "plugins/dcustomdrops/features/anti-farm"
+              },
+              {
+                "label": "Notifications & Effects",
+                "slug": "plugins/dcustomdrops/features/notifications"
+              }
+            ]
+          },
+          {
+            "label": "⚙️ Configuration",
+            "items": [
+              {
+                "label": "settings.yml",
+                "slug": "plugins/dcustomdrops/configuration/settings"
+              },
+              {
+                "label": "messages.yml",
+                "slug": "plugins/dcustomdrops/configuration/messages"
+              },
+              {
+                "label": "Reloading & Problems",
+                "slug": "plugins/dcustomdrops/configuration/reloading"
+              }
+            ]
+          },
+          {
+            "label": "📖 Reference",
+            "items": [
+              {
+                "label": "Commands & Permissions",
+                "slug": "plugins/dcustomdrops/commands-and-permissions"
+              },
+              {
+                "label": "Placeholders",
+                "slug": "plugins/dcustomdrops/placeholders"
+              },
+              {
+                "label": "FAQ & Troubleshooting",
+                "slug": "plugins/dcustomdrops/faq"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "label": "🔨 dAuctionFeed",
         "collapsed": true,
         "items": [
