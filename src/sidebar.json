@@ -1463,6 +1463,84 @@
         ]
       },
       {
+        "label": "🏆 OberonTournaments",
+        "collapsed": true,
+        "items": [
+          {
+            "label": "📘 Introduction",
+            "slug": "plugins/oberontournaments"
+          },
+          {
+            "label": "🚀 Getting Started",
+            "items": [
+              {
+                "label": "Installation",
+                "slug": "plugins/oberontournaments/getting-started/installation"
+              }
+            ]
+          },
+          {
+            "label": "✨ Features",
+            "items": [
+              {
+                "label": "Tournaments, schedules and points",
+                "slug": "plugins/oberontournaments/features/tournaments"
+              },
+              {
+                "label": "Prizes and payouts",
+                "slug": "plugins/oberontournaments/features/prizes"
+              },
+              {
+                "label": "Automatic messages and Discord",
+                "slug": "plugins/oberontournaments/features/announcements"
+              },
+              {
+                "label": "Anti-abuse",
+                "slug": "plugins/oberontournaments/features/anti-abuse"
+              }
+            ]
+          },
+          {
+            "label": "⚙️ Configuration",
+            "items": [
+              {
+                "label": "config.yml",
+                "slug": "plugins/oberontournaments/configuration/config"
+              },
+              {
+                "label": "Tournament files",
+                "slug": "plugins/oberontournaments/configuration/tournament-files"
+              },
+              {
+                "label": "rewards.yml",
+                "slug": "plugins/oberontournaments/configuration/rewards"
+              },
+              {
+                "label": "Menus, forms, messages and sounds",
+                "slug": "plugins/oberontournaments/configuration/menus"
+              },
+              {
+                "label": "Database",
+                "slug": "plugins/oberontournaments/configuration/database"
+              }
+            ]
+          },
+          {
+            "label": "📖 Reference",
+            "items": [
+              {
+                "label": "Commands and permissions",
+                "slug": "plugins/oberontournaments/reference/commands"
+              },
+              {
+                "label": "Placeholders",
+                "slug": "plugins/oberontournaments/reference/placeholders"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "label": "🎒 OberonKits",
         "collapsed": true,
         "items": [
