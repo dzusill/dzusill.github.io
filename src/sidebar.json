@@ -874,6 +874,250 @@
         ]
       },
       {
+        "label": "🏪 OberonShop",
+        "collapsed": true,
+        "items": [
+          {
+            "label": "📘 Introduction",
+            "slug": "plugins/oberonshop"
+          },
+          {
+            "label": "🚀 Getting Started",
+            "items": [
+              {
+                "label": "Requirements",
+                "slug": "plugins/oberonshop/getting-started/requirements"
+              },
+              {
+                "label": "Installation",
+                "slug": "plugins/oberonshop/getting-started/installation"
+              },
+              {
+                "label": "Quick Start",
+                "slug": "plugins/oberonshop/getting-started/quick-start"
+              }
+            ]
+          },
+          {
+            "label": "✨ Features",
+            "items": [
+              {
+                "label": "Buying",
+                "slug": "plugins/oberonshop/features/buying"
+              },
+              {
+                "label": "Variants",
+                "slug": "plugins/oberonshop/features/variants"
+              },
+              {
+                "label": "Bundles & Perks",
+                "slug": "plugins/oberonshop/features/bundles-and-perks"
+              },
+              {
+                "label": "Currencies",
+                "slug": "plugins/oberonshop/features/currencies"
+              },
+              {
+                "label": "Pricing & Sales",
+                "slug": "plugins/oberonshop/features/pricing-and-sales"
+              },
+              {
+                "label": "Stock & Limits",
+                "slug": "plugins/oberonshop/features/stock-and-limits"
+              },
+              {
+                "label": "Finding Things",
+                "slug": "plugins/oberonshop/features/finding-things"
+              },
+              {
+                "label": "Custom Items",
+                "slug": "plugins/oberonshop/features/custom-items"
+              }
+            ]
+          },
+          {
+            "label": "⚙️ Configuration",
+            "items": [
+              {
+                "label": "config.yml",
+                "slug": "plugins/oberonshop/configuration/config"
+              },
+              {
+                "label": "Shop Files",
+                "slug": "plugins/oberonshop/configuration/shops"
+              },
+              {
+                "label": "GUIs",
+                "slug": "plugins/oberonshop/configuration/guis"
+              },
+              {
+                "label": "Messages",
+                "slug": "plugins/oberonshop/configuration/messages"
+              }
+            ]
+          },
+          {
+            "label": "📖 Reference",
+            "items": [
+              {
+                "label": "Commands & Permissions",
+                "slug": "plugins/oberonshop/commands-and-permissions"
+              },
+              {
+                "label": "Placeholders",
+                "slug": "plugins/oberonshop/placeholders"
+              },
+              {
+                "label": "Migrating from PerfShop",
+                "slug": "plugins/oberonshop/migrating-from-perfshop"
+              },
+              {
+                "label": "FAQ",
+                "slug": "plugins/oberonshop/faq"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "🏷️ OberonSell",
+        "collapsed": true,
+        "items": [
+          {
+            "label": "📘 Introduction",
+            "slug": "plugins/oberonsell"
+          },
+          {
+            "label": "🚀 Getting Started",
+            "items": [
+              {
+                "label": "Requirements",
+                "slug": "plugins/oberonsell/getting-started/requirements"
+              },
+              {
+                "label": "Installation",
+                "slug": "plugins/oberonsell/getting-started/installation"
+              },
+              {
+                "label": "Quick Start",
+                "slug": "plugins/oberonsell/getting-started/quick-start"
+              }
+            ]
+          },
+          {
+            "label": "✨ Features",
+            "items": [
+              {
+                "label": "Pricing",
+                "slug": "plugins/oberonsell/features/pricing"
+              },
+              {
+                "label": "Readable Item Keys",
+                "slug": "plugins/oberonsell/features/item-keys"
+              },
+              {
+                "label": "Enchantment Worth",
+                "slug": "plugins/oberonsell/features/enchantment-worth"
+              },
+              {
+                "label": "Selling",
+                "slug": "plugins/oberonsell/features/selling"
+              },
+              {
+                "label": "Auto-Sell",
+                "slug": "plugins/oberonsell/features/auto-sell"
+              },
+              {
+                "label": "Worth Lore",
+                "slug": "plugins/oberonsell/features/worth-lore"
+              },
+              {
+                "label": "Sell Multipliers",
+                "slug": "plugins/oberonsell/features/sell-multipliers"
+              },
+              {
+                "label": "The Sell Axe",
+                "slug": "plugins/oberonsell/features/the-sell-axe"
+              },
+              {
+                "label": "Sell History",
+                "slug": "plugins/oberonsell/features/sell-history"
+              },
+              {
+                "label": "Sell Leaderboard",
+                "slug": "plugins/oberonsell/features/sell-leaderboard"
+              },
+              {
+                "label": "Custom Items",
+                "slug": "plugins/oberonsell/features/custom-items"
+              }
+            ]
+          },
+          {
+            "label": "⚙️ Configuration",
+            "items": [
+              {
+                "label": "config.yml",
+                "slug": "plugins/oberonsell/configuration/config"
+              },
+              {
+                "label": "prices.yml",
+                "slug": "plugins/oberonsell/configuration/prices"
+              },
+              {
+                "label": "enchantments.yml",
+                "slug": "plugins/oberonsell/configuration/enchantments"
+              },
+              {
+                "label": "Sell Categories",
+                "slug": "plugins/oberonsell/configuration/sell-categories"
+              },
+              {
+                "label": "GUIs",
+                "slug": "plugins/oberonsell/configuration/guis"
+              },
+              {
+                "label": "sellaxe.yml",
+                "slug": "plugins/oberonsell/configuration/sellaxe"
+              },
+              {
+                "label": "Sounds",
+                "slug": "plugins/oberonsell/configuration/sounds"
+              },
+              {
+                "label": "messages.yml",
+                "slug": "plugins/oberonsell/configuration/messages"
+              },
+              {
+                "label": "Reloading",
+                "slug": "plugins/oberonsell/configuration/reloading"
+              }
+            ]
+          },
+          {
+            "label": "📖 Reference",
+            "items": [
+              {
+                "label": "Commands & Permissions",
+                "slug": "plugins/oberonsell/commands-and-permissions"
+              },
+              {
+                "label": "Placeholders",
+                "slug": "plugins/oberonsell/placeholders"
+              },
+              {
+                "label": "FAQ & Troubleshooting",
+                "slug": "plugins/oberonsell/faq"
+              },
+              {
+                "label": "Credits",
+                "slug": "plugins/oberonsell/credits"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "label": "🪣 OberonTools",
         "collapsed": true,
         "items": [
@@ -2692,112 +2936,6 @@
         ]
       },
       {
-        "label": "🏪 OberonShop",
-        "collapsed": true,
-        "items": [
-          {
-            "label": "📘 Introduction",
-            "slug": "plugins/oberonshop"
-          },
-          {
-            "label": "🚀 Getting Started",
-            "items": [
-              {
-                "label": "Requirements",
-                "slug": "plugins/oberonshop/getting-started/requirements"
-              },
-              {
-                "label": "Installation",
-                "slug": "plugins/oberonshop/getting-started/installation"
-              },
-              {
-                "label": "Quick Start",
-                "slug": "plugins/oberonshop/getting-started/quick-start"
-              }
-            ]
-          },
-          {
-            "label": "✨ Features",
-            "items": [
-              {
-                "label": "Buying",
-                "slug": "plugins/oberonshop/features/buying"
-              },
-              {
-                "label": "Variants",
-                "slug": "plugins/oberonshop/features/variants"
-              },
-              {
-                "label": "Bundles & Perks",
-                "slug": "plugins/oberonshop/features/bundles-and-perks"
-              },
-              {
-                "label": "Currencies",
-                "slug": "plugins/oberonshop/features/currencies"
-              },
-              {
-                "label": "Pricing & Sales",
-                "slug": "plugins/oberonshop/features/pricing-and-sales"
-              },
-              {
-                "label": "Stock & Limits",
-                "slug": "plugins/oberonshop/features/stock-and-limits"
-              },
-              {
-                "label": "Finding Things",
-                "slug": "plugins/oberonshop/features/finding-things"
-              },
-              {
-                "label": "Custom Items",
-                "slug": "plugins/oberonshop/features/custom-items"
-              }
-            ]
-          },
-          {
-            "label": "⚙️ Configuration",
-            "items": [
-              {
-                "label": "config.yml",
-                "slug": "plugins/oberonshop/configuration/config"
-              },
-              {
-                "label": "Shop Files",
-                "slug": "plugins/oberonshop/configuration/shops"
-              },
-              {
-                "label": "GUIs",
-                "slug": "plugins/oberonshop/configuration/guis"
-              },
-              {
-                "label": "Messages",
-                "slug": "plugins/oberonshop/configuration/messages"
-              }
-            ]
-          },
-          {
-            "label": "📖 Reference",
-            "items": [
-              {
-                "label": "Commands & Permissions",
-                "slug": "plugins/oberonshop/commands-and-permissions"
-              },
-              {
-                "label": "Placeholders",
-                "slug": "plugins/oberonshop/placeholders"
-              },
-              {
-                "label": "Migrating from PerfShop",
-                "slug": "plugins/oberonshop/migrating-from-perfshop"
-              },
-              {
-                "label": "FAQ",
-                "slug": "plugins/oberonshop/faq"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "label": "🏷️ dSell",
         "collapsed": true,
         "items": [
@@ -3296,144 +3434,6 @@
               {
                 "label": "Credits",
                 "slug": "plugins/dauctionfeed/credits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "🏷️ OberonSell",
-        "collapsed": true,
-        "items": [
-          {
-            "label": "📘 Introduction",
-            "slug": "plugins/oberonsell"
-          },
-          {
-            "label": "🚀 Getting Started",
-            "items": [
-              {
-                "label": "Requirements",
-                "slug": "plugins/oberonsell/getting-started/requirements"
-              },
-              {
-                "label": "Installation",
-                "slug": "plugins/oberonsell/getting-started/installation"
-              },
-              {
-                "label": "Quick Start",
-                "slug": "plugins/oberonsell/getting-started/quick-start"
-              }
-            ]
-          },
-          {
-            "label": "✨ Features",
-            "items": [
-              {
-                "label": "Pricing",
-                "slug": "plugins/oberonsell/features/pricing"
-              },
-              {
-                "label": "Readable Item Keys",
-                "slug": "plugins/oberonsell/features/item-keys"
-              },
-              {
-                "label": "Enchantment Worth",
-                "slug": "plugins/oberonsell/features/enchantment-worth"
-              },
-              {
-                "label": "Selling",
-                "slug": "plugins/oberonsell/features/selling"
-              },
-              {
-                "label": "Auto-Sell",
-                "slug": "plugins/oberonsell/features/auto-sell"
-              },
-              {
-                "label": "Worth Lore",
-                "slug": "plugins/oberonsell/features/worth-lore"
-              },
-              {
-                "label": "Sell Multipliers",
-                "slug": "plugins/oberonsell/features/sell-multipliers"
-              },
-              {
-                "label": "The Sell Axe",
-                "slug": "plugins/oberonsell/features/the-sell-axe"
-              },
-              {
-                "label": "Sell History",
-                "slug": "plugins/oberonsell/features/sell-history"
-              },
-              {
-                "label": "Sell Leaderboard",
-                "slug": "plugins/oberonsell/features/sell-leaderboard"
-              },
-              {
-                "label": "Custom Items",
-                "slug": "plugins/oberonsell/features/custom-items"
-              }
-            ]
-          },
-          {
-            "label": "⚙️ Configuration",
-            "items": [
-              {
-                "label": "config.yml",
-                "slug": "plugins/oberonsell/configuration/config"
-              },
-              {
-                "label": "prices.yml",
-                "slug": "plugins/oberonsell/configuration/prices"
-              },
-              {
-                "label": "enchantments.yml",
-                "slug": "plugins/oberonsell/configuration/enchantments"
-              },
-              {
-                "label": "Sell Categories",
-                "slug": "plugins/oberonsell/configuration/sell-categories"
-              },
-              {
-                "label": "GUIs",
-                "slug": "plugins/oberonsell/configuration/guis"
-              },
-              {
-                "label": "sellaxe.yml",
-                "slug": "plugins/oberonsell/configuration/sellaxe"
-              },
-              {
-                "label": "Sounds",
-                "slug": "plugins/oberonsell/configuration/sounds"
-              },
-              {
-                "label": "messages.yml",
-                "slug": "plugins/oberonsell/configuration/messages"
-              },
-              {
-                "label": "Reloading",
-                "slug": "plugins/oberonsell/configuration/reloading"
-              }
-            ]
-          },
-          {
-            "label": "📖 Reference",
-            "items": [
-              {
-                "label": "Commands & Permissions",
-                "slug": "plugins/oberonsell/commands-and-permissions"
-              },
-              {
-                "label": "Placeholders",
-                "slug": "plugins/oberonsell/placeholders"
-              },
-              {
-                "label": "FAQ & Troubleshooting",
-                "slug": "plugins/oberonsell/faq"
-              },
-              {
-                "label": "Credits",
-                "slug": "plugins/oberonsell/credits"
               }
             ]
           }

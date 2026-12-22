@@ -126,8 +126,8 @@ const SIDEBAR_ONLY = process.argv.includes('--sidebar-only');
 // adding a plugin above without touching this still produces a working sidebar.
 const CATEGORIES = [
   { label: '🛠️ Framework', plugins: ['dzusillcore', 'ddialogs'] },
-  { label: '🌙 Oberon Suite', plugins: ['oberonutils', 'oberonchat', 'oberonannounce', 'oberondonations', 'oberontools', 'oberonenvoys', 'oberonafk', 'oberoncombat', 'oberonffa', 'oberontournaments', 'oberonkits', 'oberonmsg', 'oberonstaff', 'oberonsentry', 'oberonantixray', 'oberonwhitelist', 'oberonkills', 'oberonmob', 'oberonstats', 'oberonender'] },
-  { label: '💰 Economy & Shops', plugins: ['dshop', 'drotatingshop', 'oberonshop', 'dsell', 'ddonutworth', 'dcustomdrops', 'dauctionfeed', 'oberonsell', 'ddonations', 'dgems', 'dstore', 'dlottery', 'blottery', 'dloyalityrewards'] },
+  { label: '🌙 Oberon Suite', plugins: ['oberonutils', 'oberonchat', 'oberonannounce', 'oberondonations', 'oberonshop', 'oberonsell', 'oberontools', 'oberonenvoys', 'oberonafk', 'oberoncombat', 'oberonffa', 'oberontournaments', 'oberonkits', 'oberonmsg', 'oberonstaff', 'oberonsentry', 'oberonantixray', 'oberonwhitelist', 'oberonkills', 'oberonmob', 'oberonstats', 'oberonender'] },
+  { label: '💰 Economy & Shops', plugins: ['dshop', 'drotatingshop', 'dsell', 'ddonutworth', 'dcustomdrops', 'dauctionfeed', 'ddonations', 'dgems', 'dstore', 'dlottery', 'blottery', 'dloyalityrewards'] },
   { label: '⚔️ PvP & Combat', plugins: ['dfactions', 'dkilltracker', 'dbloodmoney', 'ddeathpenalty', 'dfate', 'dsupplydrops'] },
   { label: '🧭 Teleportation', plugins: ['warpgui', 'dhomegui'] },
   { label: '💬 Chat & Social', plugins: ['dnicks', 'dmentions', 'dlive', 'dannounce'] },
