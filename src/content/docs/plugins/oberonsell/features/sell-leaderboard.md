@@ -87,14 +87,21 @@ lp group admin permission set oberonsell.selltop.exempt true
 - Nothing else changes. They sell, earn, keep their history and multipliers, and `%oberonsell_sold_total%`
   still shows their own total.
 
-The node is off by default and is **not** part of `oberonsell.*`, so an op or an admin rank holding the
-wildcard stays on the board unless you grant it by name. A permission plugin's own `*` (LuckPerms) does match
-it, as it matches every node.
+The node is off by default and is **not** part of `oberonsell.*`, so an op stays on the board unless you grant
+it by name. LuckPerms resolves wildcards itself, though: a group holding `*` — or `oberonsell.*`, with its
+default `apply-wildcards: true` — matches this node too. To keep such a group ranked, set
+`oberonsell.selltop.exempt` to `false` on it.
 
-The board is built in the background and includes offline players, so the permission is read while the
-player is online — on join, on quit, once a minute and on every sale — and remembered with their record. A
-node granted or revoked mid-session therefore applies within a minute plus the board's refresh; an offline
-player keeps whatever they had when they last left.
+The board is built in the background and includes offline players, so the permission is remembered with each
+player's record:
+
+- **Online players** are read on join, on quit, once a minute and on every sale. A node granted or revoked
+  mid-session applies within a minute plus the board's refresh.
+- **Offline players** are checked through [LuckPerms](https://luckperms.net) shortly after startup and every
+  five minutes: everyone on the board, and everyone hidden from it. Staff who have not joined since you granted
+  the node disappear without logging in, and come back the same way if you revoke it. A node limited to one
+  world is only read while the player is online.
+- **Without LuckPerms**, an offline player keeps whatever they had when they last left.
 
 ## SmartSpawner sales
 
