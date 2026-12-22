@@ -220,7 +220,7 @@ until the next round; with `allow-rejoin: false` they also can't join it again b
 Highest score first. On a tie, whoever reached that score first ranks higher. Players with
 `oberontournaments.exempt` (staff) are left out of every list and every prize; the next player moves up.
 
-## Bracket mode
+## Knockout mode
 
-Not in this version. Tournament files take `mode: SCORE` (the default); the plugin is built so a match /
-bracket mode can be added later without changing the files you already have.
+`mode: BRACKET` makes a tournament a knockout cup of one-on-one fights instead of a score race. See
+[knockout brackets](/plugins/oberontournaments/features/brackets/).

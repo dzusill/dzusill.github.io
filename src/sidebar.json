@@ -1731,6 +1731,10 @@
                 "slug": "plugins/oberontournaments/features/tournaments"
               },
               {
+                "label": "Knockout brackets",
+                "slug": "plugins/oberontournaments/features/brackets"
+              },
+              {
                 "label": "Prizes and payouts",
                 "slug": "plugins/oberontournaments/features/prizes"
               },

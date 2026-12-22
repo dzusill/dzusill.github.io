@@ -60,12 +60,13 @@ applies.
 | Key | Default | Meaning |
 |---|---|---|
 | `enabled` | `true` | `false` stops it and hides it from "running" counts; scores are kept |
-| `mode` | `SCORE` | the only mode in this version |
+| `mode` | `SCORE` | `SCORE`, or `BRACKET` for a [knockout cup](/plugins/oberontournaments/features/brackets/) |
+| `bracket.*` | - | `BRACKET` only: see [its settings](/plugins/oberontournaments/features/brackets/#settings) |
 | `name` | the id | MiniMessage, shown in menus, forms, chat and placeholders |
 | `description` | none | lines of MiniMessage for menus and forms |
 | `schedule` | required | `DAILY`, `WEEKLY`, `MONTHLY`, `INTERVAL` or `MANUAL` — see [schedules](/plugins/oberontournaments/features/tournaments/#schedules) |
 | `duration` | `0` | `MANUAL` only: default length of a run (`90m`, `2h`, `1d`); `0` = until `/tournament end` |
-| `objective` | required | what is counted — see [objectives](/plugins/oberontournaments/features/tournaments/#objectives) |
+| `objective` | required (`SCORE`) | what is counted — see [objectives](/plugins/oberontournaments/features/tournaments/#objectives) |
 | `filter.*` | count everything | see [filters](/plugins/oberontournaments/features/tournaments/#filters) |
 | `announce` | `true` | `false` keeps this tournament out of every automatic chat message |
 
@@ -127,8 +128,8 @@ Details: [prizes](/plugins/oberontournaments/features/prizes/).
 | Key | Default | Meaning |
 |---|---|---|
 | `announcements.start` / `end` / `winners-shown` / `ending-warnings` / `overtake.enabled` / `overtake.top` / `overtake.cooldown` / `score-action-bar` | config.yml `announcements.*` | this tournament's own switches |
-| `messages.<key>` | messages.yml `announce.<key>` | this tournament's own texts: `start`, `ending`, `end-header`, `end-line`, `end-line-no-prize`, `end-none`, `end-footer`, `overtaken`, `not-enough-entrants`, `action-bar` |
-| `sound.<event>` | the sounds.yml alias of the same name | `start`, `warning`, `end`, `overtaken`: a sounds.yml alias or a sound key |
+| `messages.<key>` | messages.yml `announce.<key>` | this tournament's own texts: `start`, `ending`, `end-header`, `end-line`, `end-line-no-prize`, `end-none`, `end-footer`, `overtaken`, `not-enough-entrants`, `action-bar`; for a knockout cup also the keys of messages.yml `bracket` |
+| `sound.<event>` | the sounds.yml alias of the same name | `start`, `warning`, `end`, `overtaken`, and `match-called`, `countdown`, `fight`, `won`, `lost`: a sounds.yml alias or a sound key |
 | `discord.enabled` | config.yml `discord.enabled` | post this tournament's results |
 | `discord.webhook-url` | config.yml `discord.webhook-url` | another channel for this tournament |
 | `discord.color` | config.yml `discord.color` | embed colour `#RRGGBB` |
@@ -245,6 +246,7 @@ entry:
 | `fishing.yml` | daily | FISH | fish only, no junk or treasure |
 | `playtime.yml` | monthly | PLAYTIME | AFK minutes never count |
 | `slayer-event.yml` | manual (2h) | DAMAGE_DEALT | started by staff |
+| `duel-cup.yml` | manual (3h) | - | knockout cup, off until you make an arena |
 
 Examples are copied only when the `tournaments` folder does not exist. Updating the plugin never changes
 your files; the commented keys in the jar's examples are for reading.
@@ -255,6 +257,9 @@ A file with a mistake is skipped or partly ignored, and named in the console and
 
 - skipped: an unknown schedule, objective or mode, broken YAML, `INTERVAL` without a valid `every`, an
   unreadable `anchor`;
+- in a `BRACKET` file: score keys that do not apply, unknown choices and unreadable durations under
+  `bracket` (the default applies), a bracket that may not fit into the period, a seeding tournament that
+  does not exist;
 - the key is ignored (the default applies): an unknown `timezone` or `week-start`, an unreadable
   `start-time` or `active-duration`, `month-start-day` outside 1-28 (clamped), `every` on another
   schedule, `active-duration` on `MANUAL`, `max-entrants` with `auto-join: true`, points or factors that

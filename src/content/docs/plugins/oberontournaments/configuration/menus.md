@@ -1,11 +1,11 @@
 ---
 title: "Menus, Bedrock forms, messages and sounds"
-description: "Two menus."
+description: "Three menus."
 ---
 
 ## gui.yml
 
-Two menus.
+Three menus.
 
 **`hub`** (`/tournament`) — every tournament. A tournament sits in its file's `icon.slot`, or in the next
 free slot of `auto-slots`, in the order `hub.sort` picks:
@@ -30,9 +30,20 @@ the lines of `hub.state-info.<state>` (`active`, `ended`, `idle`, `waiting`, `di
 bracket in `reward-slots` (`reward-entry`), `join` / `leave` (with `join.unavailable` when it is not
 running), `back`, `close`. A tournament that is not running shows its last results until the next round.
 
-Tournament placeholders in both menus: `{name} {id} {status} {time_left} {next_start} {objective}
+For a knockout cup the detail menu uses `info-bracket`, `me-bracket`, `join-bracket`, `leave-bracket` and
+`top-entry-bracket` instead of the plain items when they exist, and shows the `bracket` button. In the
+hub a running cup uses `hub.state-info.bracket-signup` and `bracket-matches`.
+
+**`bracket`** (`/tournament bracket <id>`) — one round per page, one item per match in `match-slots`:
+`match-waiting`, `match-own` (the viewer's next match), `match-live`, `match-done`, `match-bye`. Their
+placeholders: `{match} {round} {player_a} {player_b} {seed_a} {seed_b} {winner} {state}`. Buttons: `info`,
+`me`, `previous`, `next`, `refresh`, `back`, `close`, and `not-drawn` until the draw. The title and buttons
+also know `{round} {round_number} {rounds} {current_round}`.
+
+Tournament placeholders in the menus: `{name} {id} {status} {time_left} {next_start} {objective}
 {schedule} {entrants} {score} {rank} {joined} {min_score} {max_score} {min_entrants} {max_entrants}
-{leader} {leader_score} {player}`. The same placeholders work in the `entry.*` messages
+{leader} {leader_score} {player}`; for a knockout cup also `{round} {opponent} {match_status}
+{signup_time_left}`. The same placeholders work in the `entry.*` messages
 (`entry.full` uses `{max_entrants}`).
 
 Items take `material` (or `head:<name>`), `slot`/`slots`, `name`, `lore`, `amount`, `custom-model-data`,
@@ -53,11 +64,12 @@ nothing. Sections: `help`, `entry`, `top`, `start`, `end`, `points`, `remove`, `
 `text` (words used inside other texts), `status`, `objectives`, `schedules`, `placeholders`, `forms`.
 New in 1.1.0: `entry.full`, `entry.no-rejoin`, `announce.not-enough-entrants`, `text.prize-separator`,
 `text.prize-all`, `text.prize-participation`, `status.waiting`, `schedules.interval` (added to an existing
-file on the next start).
+file on the next start). New in 1.2.0: `bracket`, `arena`, `advance`, `forms.bracket` and a few keys next to
+the others.
 
 ## sounds.yml
 
-Aliases: `click` (menu buttons), `start`, `warning`, `end` (to everyone online), `overtaken`. Any sound
+Aliases: `click` (menu buttons), `start`, `warning`, `end` (to everyone online), `overtaken`, and for knockout matches `match-called`, `countdown`, `fight`, `won`, `lost`. Any sound
 key the server knows, with `volume` and `pitch`; a blank `sound` silences that alias. A tournament file
 can pick another alias or sound key per event (`sound.start` ...), see
 [per-tournament overrides](/plugins/oberontournaments/features/announcements/#per-tournament-overrides).

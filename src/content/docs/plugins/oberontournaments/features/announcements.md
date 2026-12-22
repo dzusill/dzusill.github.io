@@ -73,9 +73,11 @@ discord:
 ```
 
 - `messages:` keys: `start`, `ending`, `end-header`, `end-line`, `end-line-no-prize`, `end-none`,
-  `end-footer`, `overtaken`, `not-enough-entrants`, `action-bar`. Each takes one line or a list, with the
+  `end-footer`, `overtaken`, `not-enough-entrants`, `action-bar`. A [knockout cup](/plugins/oberontournaments/features/brackets/) takes the keys
+  of messages.yml `bracket` that are sent to players in the same way (`drawn`, `result`, `match-called`...),
+  and its `start`, `end-line` and `end-line-no-prize` come from there. Each takes one line or a list, with the
   same placeholders as the global text; an empty text (`""`) sends nothing for this tournament only.
-- `sound:` keys: `start`, `warning`, `end`, `overtaken`. A name that is no sounds.yml alias but looks like
+- `sound:` keys: `start`, `warning`, `end`, `overtaken`, `match-called`, `countdown`, `fight`, `won`, `lost`. A name that is no sounds.yml alias but looks like
   a sound key (`entity.player.levelup`, `minecraft:ui.toast.in`) is played at volume 1, pitch 1.
 - `discord:` with `enabled: true` posts even when Discord is off in `config.yml`, as long as a URL is set
   (its own or the global one); `enabled: false` keeps one tournament out of a channel that is on.

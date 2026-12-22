@@ -24,6 +24,18 @@ work (`%oberontournaments_slayer-event_time_left%`).
 | `objective` | Mining, Building, ... (`messages.yml objectives`) |
 | `schedule` | Daily, Weekly, Monthly, Recurring (`INTERVAL`), Event |
 
+Knockout cups also have:
+
+| Field | Value |
+|---|---|
+| `round` | the round being played: Semi-final, Final, ... |
+| `opponent` | the opponent in the player's current match |
+| `match_status` | signed up / waiting / about to start / fighting / out / winner / not taking part (`messages.yml bracket.state`) |
+| `signup_time_left` | time left to sign up, or `closed` |
+
+Their `score` is the number of matches won, `rank` and `player_<n>` follow the bracket. An empty `round` or
+`opponent` shows `-` (`bracket.none`).
+
 While a tournament is not running (ended early, or a manual one between events), `player_<n>`,
 `score_<n>` and `rank` show the last results until the next round starts. These last results are kept in
 memory: after a restart they are empty until the next round.

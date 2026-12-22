@@ -1,10 +1,10 @@
 ---
 title: "OberonTournaments"
-description: "Daily, weekly, monthly and event tournaments with live leaderboards and prizes by place, built on"
+description: "Daily, weekly, monthly and event tournaments with live leaderboards and prizes by place, and knockout"
 ---
 
-Daily, weekly, monthly and event tournaments with live leaderboards and prizes by place, built on
-OberonCore.
+Daily, weekly, monthly and event tournaments with live leaderboards and prizes by place, and knockout
+cups with one-on-one fights, built on OberonCore.
 
 Every tournament is its own file. It counts one thing — ores mined, blocks placed, items crafted, mobs
 or players killed, damage dealt, fish caught, active minutes or votes — for everyone who is in it, ranks
@@ -15,10 +15,13 @@ event tournaments run when staff start them.
 
 - **Tournaments as files.** `tournaments/<id>.yml`: name, description, icon, schedule, objective,
   filters, points, entry rules and prizes. Almost every global setting (time zone, start time, messages,
-  sounds, Discord) can be overridden per file. Eight examples ship (mining, building, crafting, mob hunting, PvP,
-  fishing, playtime and a manual slayer event). See [tournament files](/plugins/oberontournaments/configuration/tournament-files/).
+  sounds, Discord) can be overridden per file. Nine examples ship (mining, building, crafting, mob hunting, PvP,
+  fishing, playtime, a manual slayer event and a knockout cup). See [tournament files](/plugins/oberontournaments/configuration/tournament-files/).
 - **Flexible timing.** Daily, weekly, monthly, every N hours or days, or manual; any start time, any time
   zone, and optional active windows (e.g. every day 18:00-20:00).
+- **Knockout brackets.** Sign-up, draw with seeds and free rounds, fights in your own arenas without
+  deaths or lost items, third-place match; continues after a restart. See
+  [knockout brackets](/plugins/oberontournaments/features/brackets/).
 - **Points per material or mob**, permission multipliers (VIP x1.5) and a score cap.
 - **Ten objectives** with filters: materials and entity types (with `*` wildcards), worlds, WorldGuard
   regions, Survival only, natural blocks only. See [tournaments](/plugins/oberontournaments/features/tournaments/).
