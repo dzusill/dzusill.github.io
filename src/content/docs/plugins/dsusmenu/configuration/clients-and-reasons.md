@@ -29,6 +29,37 @@ rules:
     reason: '<red>Prohibited client (Meteor).'
 ```
 
+### Banned mods
+
+Each entry under `mods:` is one mod, found by the texts it brings:
+
+| Key | What it does |
+| --- | --- |
+| `name` | Shown to the player and to staff |
+| `keys` | Translation keys of the mod |
+| `min-matches` | How many of the keys the client must know (default 1) |
+| `action` | `KICK` (default), `FLAG` or `LOG` |
+| `confidence` | As above (default `CONFIRMED`) |
+| `reason` | Own kick message. Without it `mod-kick-message` is used |
+
+```yaml
+mods:
+  seedcrackerx:
+    name: SeedCrackerX
+    keys: [finder.buriedTreasures, finder.desertTemples, tmachine.lookingForPillarSeed]
+    min-matches: 2
+    action: KICK
+```
+
+To add a mod:
+
+1. Open the mod's jar as a zip and open `assets/<mod>/lang/en_us.json`.
+2. Copy one to three keys, the part left of the colon. Choose keys with a short text that contain the mod's name.
+3. If the keys are generic, like SeedCrackerX's, use more of them and raise `min-matches`.
+4. Run `/sus reload`. Players are checked the next time they join.
+
+To allow a mod, delete its entry or set `action: LOG`.
+
 The rest of the file:
 
 | Key | What it does |
@@ -36,8 +67,12 @@ The rest of the file:
 | `known-brands` | Regexes of normal brands. A player with one of these brands and no matching rule is not recorded at all |
 | `unknown-brand` | `confidence` / `action` / `reason` for a brand that matches neither a rule nor `known-brands` (default: LOG) |
 | `no-brand` | Same, for a client that sent no brand at all (default: LOG) |
+| `mod-kick-message` | Kick screen for a banned mod. `{mod}` = every banned mod that was found |
+| `no-mod-answer` | `confidence` / `action` / `reason` for a client that does not answer the mod check or hides its mods (default: LOG with a staff alert) |
 
-Rules you delete stay deleted, and so do their `match` entries. A broken regex is reported in the console and that entry is skipped.
+Timing is in `config.yml`: `client-scan.mod-check` (`enabled`, `timeout-ticks`, `attempts`).
+
+Rules and mods you delete stay deleted, and so do their `match` entries. A broken regex is reported in the console and that entry is skipped.
 
 ## reasons.yml
 
