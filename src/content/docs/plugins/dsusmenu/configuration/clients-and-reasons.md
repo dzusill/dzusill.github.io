@@ -31,13 +31,14 @@ rules:
 
 ### Banned mods
 
-Each entry under `mods:` is one mod, found by the texts it brings:
+Each entry under `mods:` is one mod, found by the texts it brings or the plugin channels it registers:
 
 | Key | What it does |
 | --- | --- |
 | `name` | Shown to the player and to staff |
-| `keys` | Translation keys of the mod |
+| `keys` | Translation keys of the mod, exactly as in its file (capital letters matter) |
 | `min-matches` | How many of the keys the client must know (default 1) |
+| `channels` | Regexes against its plugin channels. One match is enough, `min-matches` does not apply. `[]` = do not look at them |
 | `action` | `KICK` (default), `FLAG` or `LOG` |
 | `confidence` | As above (default `CONFIRMED`) |
 | `reason` | Own kick message. Without it `mod-kick-message` is used |
@@ -56,7 +57,8 @@ To add a mod:
 1. Open the mod's jar as a zip and open `assets/<mod>/lang/en_us.json`.
 2. Copy one to three keys, the part left of the colon. Choose keys with a short text that contain the mod's name.
 3. If the keys are generic, like SeedCrackerX's, use more of them and raise `min-matches`.
-4. Run `/sus reload`. Players are checked the next time they join.
+4. If the mod talks to servers, add its channel too, like `channels: ['^xaerominimap:']`. The console line `Client check of <player>` shows the channels a client registered.
+5. Run `/sus reload`. Players are checked the next time they join.
 
 To allow a mod, delete its entry or set `action: LOG`.
 
@@ -68,7 +70,7 @@ The rest of the file:
 | `unknown-brand` | `confidence` / `action` / `reason` for a brand that matches neither a rule nor `known-brands` (default: LOG) |
 | `no-brand` | Same, for a client that sent no brand at all (default: LOG) |
 | `mod-kick-message` | Kick screen for a banned mod. `{mod}` = every banned mod that was found |
-| `no-mod-answer` | `confidence` / `action` / `reason` for a client that does not answer the mod check or hides its mods (default: LOG with a staff alert) |
+| `no-mod-answer` | `confidence` / `action` / `reason` for a client that does not answer the mod check, hides its mods, or is older than 1.19.4 (default: LOG with a staff alert) |
 
 Timing is in `config.yml`: `client-scan.mod-check` (`enabled`, `timeout-ticks`, `attempts`).
 
