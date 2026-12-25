@@ -8,11 +8,13 @@ description: "The plugin's own commands, plus the commands your dialogs register
 | Command | Does |
 |---|---|
 | `/ddialogs list` | every dialog that loaded. If yours is missing, it did not parse |
-| `/ddialogs open <id>` | opens one for yourself |
+| `/ddialogs open <id> [player]` | opens one for yourself or for somebody else, whatever its permission says |
 | `/ddialogs reload` | re-reads the `dialogs/` folder |
-| `/dopen <player> <id>` | opens a dialog for someone else |
+| `/dopen <id>` | opens one for yourself, if you pass that dialog's own `open: permission:` |
 
-`/dopen` is the one to use from command blocks, NPC plugins and other plugins' reward actions.
+:::caution[Every player can run /dopen]
+A dialog without an `open: permission:` can be opened by anyone who knows its id, even if the only button that leads to it is locked. Put the permission on the dialog, or on the button that does the work, not just on the way there.
+:::
 
 ## Your own commands
 
@@ -38,7 +40,8 @@ That creates `/menu`. The startup log lists everything registered this way:
 
 | Node | Grants |
 |---|---|
-| `ddialogs.admin` | `/ddialogs reload`, `/dopen`, and the admin buttons in the shipped examples |
+| `ddialogs.admin` | `/ddialogs`, and the admin buttons in the shipped examples. Default: op |
+| `ddialogs.open` | `/dopen`. Default: everyone, because the pause-menu entry needs it |
 
 That is the plugin's whole set. **Everything else is yours to name.**
 

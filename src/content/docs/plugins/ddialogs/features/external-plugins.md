@@ -133,6 +133,10 @@ Handlers run **off the main thread by default**, because the reason to write one
 By the time it runs it is on another thread. The facts it would want are in `params` already — `player_name`, `player_uuid`, `player_world`, `player_x`, `player_y`, `player_z`, `player_gamemode` — snapshotted on the player's own thread before the handler was dispatched.
 :::
 
+:::caution[Check the permission in the handler]
+Any player can open a dialog by its id with `/dopen`, and `permission:` on a button protects only that one button. A handler that does something not everyone may do has to ask `player.hasPermission(...)` itself. Put the key on the button as well: it explains the refusal.
+:::
+
 Outcome actions run back on the player's thread, so a handler never has to schedule anything itself.
 
 Name your handlers with a prefix. The name is what an admin writes in YAML, so it is part of your plugin's surface — two plugins will eventually both want `create`.

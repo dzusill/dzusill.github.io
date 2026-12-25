@@ -174,8 +174,7 @@ open:
 From the console or another plugin:
 
 ```
-/ddialogs open <id>
-/dopen <player> <id>
+/ddialogs open <id> <player>
 ```
 
 And there is a pause-screen button — see [Pause menu](/plugins/ddialogs/features/pause-menu).

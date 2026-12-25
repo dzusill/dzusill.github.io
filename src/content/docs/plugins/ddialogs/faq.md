@@ -109,7 +109,7 @@ No. It is drawn once and never changes. Everything that looks like an update is 
 Not inside YAML — there are no conditionals. Two options:
 
 1. Have a placeholder return the pre-worded, pre-coloured value, so one screen covers both cases.
-2. Run a command and let a plugin decide which dialog to open with `/dopen`.
+2. Run a command and let a plugin decide which dialog to open with `/ddialogs open <id> <player>`.
 
 ## Do old clients break?
 

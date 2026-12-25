@@ -13,7 +13,7 @@ open:
   permission: myserver.staff
 ```
 
-`/staffmenu` tells anyone without the node that they cannot open it. This also covers `/ddialogs open` and `/dopen`.
+`/staffmenu` tells anyone without the node that they cannot open it. This also covers `/dopen`. `/ddialogs open` is an admin command and skips the check.
 
 ## 2. On one button
 
