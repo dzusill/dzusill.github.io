@@ -9,7 +9,7 @@ description: "---"
 
 | Command | Permission | Description |
 |---|---|---|
-| `/verify <code>` | `dweblink.verify` | Confirm a website login code |
+| `/verify <code>` | `dweblink.verify` | Confirm a website login code (asks you to type `confirm` in chat; `/verify confirm` and `/verify cancel` work too, for muted players) |
 | `/verifyemail <code>` | `dweblink.verifyemail` | Confirm an email verification code |
 | `/linkdiscord` | `dweblink.linkdiscord` | Generate a code for the Discord bot |
 | `/discordunlink` | `dweblink.discordunlink` | Unlink your Discord account (chat confirmation) |

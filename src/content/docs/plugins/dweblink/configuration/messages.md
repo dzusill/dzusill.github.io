@@ -27,7 +27,7 @@ player-not-found: "<prefix><red>Player not found."
 | Section | Covers |
 |---|---|
 | `api` | shared failure reasons: `not-configured`, `bad-response`, `connection-failed`, `interrupted`, `unknown` |
-| `verify` | `/verify` — usage, checking, success, wrong, blocked, expired, error, not_configured |
+| `verify` | `/verify` — usage, checking, confirm, nothing_pending, cancelled, success, wrong, blocked, expired, error, not_configured |
 | `verifyemail` | `/verifyemail` — as above, plus `not_found` and `email_in_use` |
 | `linkdiscord` | `/linkdiscord` — generating, success, cached, cooldown, already_linked, error |
 | `discordunlink` | `/discordunlink` — confirm, success, cancelled, not_linked, admin_blocked, cooldown, error |
@@ -43,7 +43,7 @@ The `api.*` values are fragments, not full lines: they are substituted into `%er
 |---|---|
 | `%attempts%` | `verify.wrong`, `verifyemail.wrong` |
 | `%minutes%` | `verify.blocked`, `verifyemail.blocked` |
-| `%seconds%` | `linkdiscord.cooldown`, `discordunlink.cooldown` |
+| `%seconds%` | `verify.confirm` (age of the login request), `linkdiscord.cooldown`, `discordunlink.cooldown` |
 | `%error%` | any `*.error` line |
 | `%usage%` | `invalid-usage` |
 | `%input%` | `invalid-number` |

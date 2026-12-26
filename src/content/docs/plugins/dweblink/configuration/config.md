@@ -36,6 +36,10 @@ While any of these is empty, every command answers *"Website linking isn't confi
 # Seconds a player must wait between /linkdiscord requests.
 cooldown-seconds: 30
 
+# Seconds a player has to type "confirm" in chat after a correct /verify code
+# before they have to run the command again (minimum 5).
+verify-confirm-seconds: 60
+
 # Seconds a player has to type "confirm" in chat after running /discordunlink
 # before the pending unlink expires (minimum 5).
 unlink-confirm-seconds: 60
@@ -44,6 +48,7 @@ unlink-confirm-seconds: 60
 | Key | Default | Notes |
 |---|---|---|
 | `cooldown-seconds` | 30 | inside the window the cached code is returned instead of a new one |
+| `verify-confirm-seconds` | 60 | values below 5 are clamped to 5; the login code itself still expires on the API |
 | `unlink-confirm-seconds` | 60 | values below 5 are clamped to 5 |
 
 ---

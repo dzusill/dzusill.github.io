@@ -17,8 +17,10 @@ The core feature: proving that the person holding a website session is the perso
 /verify <code>
 ```
 
-4. The plugin sends the code plus the player's UUID to the API.
-5. The API decides. The plugin only relays the verdict.
+4. The plugin sends the code plus the player's UUID to the API, which only checks it.
+5. If the code is right, the player sees a warning with the age of the login request and types `confirm` in chat. Only then does the API log the waiting browser in. `cancel`, or no answer within `verify-confirm-seconds`, logs nobody in. A muted player answers with `/verify confirm` or `/verify cancel` instead.
+
+The warning matters: anyone can start a login for any nickname. A stranger could send a player "their" code and ask them to run it — confirming would put the stranger into that player's account. A code is only ever for the browser that requested it.
 
 The plugin never sees or stores a password, an email or a session token. It stores nothing at all — there is no local database.
 
@@ -28,7 +30,9 @@ The plugin never sees or stores a password, an email or a session token. It stor
 
 | Result | Message the player sees |
 |---|---|
-| Correct | success message, accounts linked |
+| Correct | the warning, then the success message once the player typed `confirm` |
+| Cancelled | *"Login cancelled — nobody was logged in."* |
+| Answer without a waiting login | *"There is no login waiting for your answer. /verify <code> comes first."* |
 | Wrong | *"Wrong code. %attempts% attempt(s) left, then you're locked out for a while."* |
 | Too many wrong | *"Too many attempts. Try again in about %minutes% min."* |
 | Code expired | *"That code expired. Enter your nickname on the website again for a new one."* |
@@ -44,6 +48,10 @@ The player immediately gets *"Checking your code…"*, then the result. The call
 ## After a successful verify
 
 A successful `/verify` also triggers a profile push, so the website has the player's current username and rank straight away rather than waiting for their next join. See [Profile & Rank Sync](/plugins/dweblink/features/profile-sync/).
+
+## Compatibility
+
+This version works with an API that logs the browser in straight away (it shows the success message at once) and with one that asks for the confirmation. Plugin versions before 1.3.0 only work with the former, so update the plugin before the API.
 
 ## Permission
 

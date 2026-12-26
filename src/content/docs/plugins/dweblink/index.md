@@ -13,7 +13,7 @@ Built on [DzusillCore](https://dzusill.github.io/plugins/dzusillcore/), it runs 
 
 ## What it does
 
-- 🔐 **Website login from in game** — the site shows a code, the player runs `/verify <code>`, done. Wrong codes are rate-limited and lock out after a few tries.
+- 🔐 **Website login from in game** — the site shows a code, the player runs `/verify <code>`, confirms the warning in chat, done. Wrong codes are rate-limited and lock out after a few tries.
 - 📧 **Verified email** — the player requests a code from their web profile and confirms it with `/verifyemail <code>`. One email per account, enforced server-side.
 - 💬 **Discord linking** — `/linkdiscord` hands the player a code to give the Discord bot; `/discordunlink` removes it again, behind a chat confirmation so nobody unlinks by accident.
 - 🎖️ **Rank sync** — a player's LuckPerms primary group and prefix are pushed to the website on join, on `/verify`, and the instant a rank actually changes.
@@ -39,7 +39,7 @@ Built on [DzusillCore](https://dzusill.github.io/plugins/dzusillcore/), it runs 
 website: player enters their nickname
    └─ site shows a 6-digit code
         └─ in game: /verify 123456
-             ├─ correct → accounts linked, profile pushed
+             ├─ correct → player types confirm → browser logged in, profile pushed
              └─ wrong   → attempts counted, lockout after too many
 ```
 

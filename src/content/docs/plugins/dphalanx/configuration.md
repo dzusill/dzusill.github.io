@@ -23,6 +23,7 @@ api:
 
 chat-sync:
   enabled: true
+  public-only: false                  # true: skip lines most online players cannot see (faction, party chat)
   presence: true                      # join/leave + server start/stop lines
 
 staffchat:
@@ -56,6 +57,7 @@ remote-console:
 
 suggestions:
   enabled: true
+  cooldown-seconds: 60
 
 ban-role-sync:
   enabled: false                      # MC ban → Discord "banned" role
@@ -69,15 +71,24 @@ faction:
 anticheat-bridge:                     # dSusMenu ↔ Discord anti-cheat bridge
   enabled: true                       # false: events dropped, Discord actions refused (with a reply)
   outbox-size: 500                    # events held while the API is down; beyond it new ones are dropped
+
+plugin-messages:                      # other plugins (dStructures) → website stats + Discord announcements
+  enabled: true                       # false: other plugins are told the website link is unavailable
+  outbox-size: 500                    # batches held while the API is down; beyond it new ones are dropped
 ```
 
 Notes:
 
 - `api.key` / `api.tenant-slug` must line up with the API (`MC_PLUGIN_API_KEY`) and the bot (`TENANT_SLUG`) and the seeded database tenant. `/dphalanx status` prints the slug + host so you can confirm.
 - `remote-console.enabled` and `ban-role-sync.enabled` are **off** by default. Remote console also requires the API flag; ban-role also requires `bannedRoleId` in the database.
+- `remote-console.blacklist` entries cover a command under every name the server knows it by (`op`, `/op`, `minecraft:op`, its aliases) and after `execute ... run`, `return run` and `sudo <player>`. A blacklist cannot cover a different command with the same effect, such as a permission plugin, a datapack `function` or a command block set with `setblock`/`data`; list those commands too, and give the console role only to people you would trust with the console.
+- `chat-sync.public-only` skips a chat line when more than half of the online players cannot see it, because that is how some faction and party plugins keep a channel private. Test it once: write a line in each private channel, and if it appears on Discord, set this to `true`. It is off by default because range chat, per-world chat and chat plugins that send the lines themselves look the same, and their public lines would be missing on Discord. A line another plugin cancelled is never relayed, whatever this is set to.
 - Ticket categories (and their wizard questions) are fetched from the website at startup and on `/dphalanx reload`. The last successful fetch is cached to `plugins/dPhalanx/ticket-categories.yml`, and that cache is loaded *before* the network call — so `/ticket create` keeps working with the last-known-good categories even if the website is unreachable when the server boots. The cache is never overwritten with an empty list.
+- `plugins/dPhalanx/paid-claims.txt` lists rewards that were paid but not yet confirmed to the website; it is normally empty. Do not delete it while it has lines — those rewards would be paid a second time. If it cannot be read or written, rewards are not paid (they stay pending on the website) and the console says why; restart the server once it is fixed.
+- If several servers share one tenant, keep `rewards.enabled: true` on only one of them. The first server a player joins delivers a waiting reward with its own command lists, even when those are empty, and `paid-claims.txt` is not shared between servers.
 - `faction.placeholder` works with **any** faction plugin — set it to whatever placeholder that plugin exposes (requires PlaceholderAPI).
 - `anticheat-bridge` only matters with **dSusMenu** installed. Events go to `POST /api/v1/anticheat/events` through a bounded in-memory outbox on its own thread (never the main thread), one at a time and in order. While the API is unreachable (network errors, `5xx`, `408`, `425`, `429`) the whole outbox pauses and retries with exponential backoff (1s, 2s, 4s … capped at 30s) for as long as the outage lasts, so nothing is lost to a restart of the website; a delivery is given up only on any other `4xx` (the first one of each event type is logged by name) or when it is still undelivered an hour after it was queued. Replies to Freeze/Kick/Ban go ahead of waiting events in a slot of their own (64), not counted in `outbox-size`. The outage start and end, and one summary line of failures and full-outbox drops, are logged at most once a minute. `enabled` and `outbox-size` both apply on `/dphalanx reload`. Contract: dSusMenu `docs/BRIDGE_CONTRACT.md`.
+- `plugin-messages` only matters with a plugin that uses `PhalanxMessageBridge` (dStructures). That plugin finds the bridge in the Bukkit ServicesManager by class name (`me.dzusill.dphalanx.bridge.PhalanxMessageBridge`, JDK types only, so it does not compile against dPhalanx) and hands it batches of up to 100 messages, each with an `id` and a `type`. Each batch is one `POST /api/v1/plugin-messages` `{source, messages}` through an outbox of its own with the same retry rules as the anti-cheat one; the API de-duplicates every message by `id`, so a retried batch is never counted twice. Anything still queued at shutdown is lost (logged).
 
 ---
 

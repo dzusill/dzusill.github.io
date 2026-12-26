@@ -9,13 +9,13 @@ Every feature is gated by a per-tenant flag (admin panel → *Server → Discord
 
 Minecraft chat is mirrored to a Discord channel and vice-versa.
 
-- **MC → Discord**: each line is sent to the `CHAT` channel. If you set a channel **webhook**, the line renders with the player's name and skin avatar, and their **LuckPerms rank + faction** as the label (`[Owner] Steve [Knights]: hello`). Mentions and markdown in player text are neutralised so chat can't ping `@everyone` or break formatting.
+- **MC → Discord**: each line is sent to the `CHAT` channel. If you set a channel **webhook**, the line renders with the player's name and skin avatar, and their **LuckPerms rank + faction** as the label (`[Owner] Steve [Knights]: hello`). Mentions and markdown in player text are neutralised so chat can't ping `@everyone` or break formatting. If a chat filter changed the line, Discord gets the filtered text; a cancelled line is not relayed. If a faction or party plugin does not cancel its private lines, set `chat-sync.public-only: true` so that lines most online players cannot see are skipped too.
 - **Discord → MC**: messages in the `CHAT` channel appear in game as `[Discord] Name: message`. Discord text is inserted as literal text — it can never be interpreted as a color/format code.
 - **Presence**: join/leave lines and server start/stop notices (to `SERVER_STATUS`, or `CHAT` if unset). If the server crashes, the API posts an "offline" note when the plugin's heartbeat lapses.
 
 ## 🛡️ Staff & admin chat
 
-`/staffchat` toggles you into a private staff channel: your normal chat is rerouted to everyone with the staff permission **and** mirrored to the `STAFFCHAT` Discord channel (which you lock to staff roles in Discord). `/staffchat <message>` sends one line without toggling. `/adminchat` is the same for admins.
+`/staffchat` toggles you into a private staff channel: your normal chat is rerouted to everyone with the staff permission **and** mirrored to the `STAFFCHAT` Discord channel (which you lock to staff roles in Discord). `/staffchat <message>` sends one line without toggling. `/adminchat` is the same for admins. Turning either on leaves ticket chat. If you lose the permission while it is on, your next line is dropped (never shown in public chat) and the mode turns itself off.
 
 ## 🎫 Tickets
 
@@ -35,7 +35,7 @@ A ticket system modeled on PlexTickets, usable from **both** sides:
 
 ## 💡 Suggestions
 
-`/suggest <text>` (in game or via the bot) posts to `SUGGESTIONS` with 👍/👎 reactions. Staff run `/suggestion approve|deny|implement <id> [reason]` — the embed recolors and the suggester is notified.
+`/suggest <text>` (in game with a 60-second cooldown, or via the bot) posts to `SUGGESTIONS` with 👍/👎 reactions. Staff run `/suggestion approve|deny|implement <id> [reason]` — the embed recolors and the suggester is notified.
 
 ## 📊 Stats
 
@@ -51,13 +51,13 @@ Run server commands from Discord with `/console <command>`. Quadruple-gated: the
 
 ## 🎁 Rewards
 
-A one-time **link reward** plus **daily** and **monthly** claimables for linked players. Rewards are lists of console commands in the plugin config (`%player%` is substituted). `/claim [daily|monthly]` in game, or a Discord slash command (delivered on next join). One claim per period is guaranteed even under concurrent clicks. Off by default.
+A one-time **link reward** plus **daily** and **monthly** claimables for linked players. Rewards are lists of console commands in the plugin config (`%player%` is substituted). `/claim [daily|monthly]` in game, or a Discord slash command (delivered on next join). One claim per period is guaranteed even under concurrent clicks, and every claim is paid once: a player who leaves before the payout gets it on the next join or `/claim` (which also collects rewards claimed on Discord), and a payout the website has not confirmed yet is remembered in `plugins/dPhalanx/paid-claims.txt`. Off by default.
 
 ## 🔨 Ban → Discord role
 
 When a linked player is **banned in Minecraft**, dPhalanx grants them a configured **"banned" Discord role**. You set that role's Discord permissions so a banned member can see only your appeal/ticket channel — they can still open a ticket to appeal, but nothing else. Unban removes the role; a temporary ban removes it automatically when it expires.
 
-Detection: **AdvancedBan** is hooked automatically (via its Bukkit punishment events); **vanilla/EssentialsX** bans are caught via a command fallback that reads the server ban list. (LiteBans support is a small follow-up — ask if you use it.) Off by default.
+Detection: **AdvancedBan** is hooked automatically (via its Bukkit punishment events); **vanilla/EssentialsX** bans are caught via a command fallback that compares the server ban list before and after the command, so only a ban that really changed is reported. (LiteBans support is a small follow-up — ask if you use it.) Off by default.
 
 ## 🕵️ Anti-cheat bridge (dSusMenu)
 

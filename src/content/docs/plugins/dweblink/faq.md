@@ -26,7 +26,11 @@ The connection worked but the API refused the request. Almost always one of:
 
 ### Does the plugin store player data?
 
-No. There is no database and no data file. Everything lives on the Phalanx API; the plugin holds only short-lived in-memory state (a cached Discord code, a pending unlink confirmation), both lost on restart by design.
+No. There is no database and no data file. Everything lives on the Phalanx API; the plugin holds only short-lived in-memory state (a cached Discord code, a pending login or unlink confirmation), all lost on restart by design.
+
+### Someone sent me a code and asked me to run `/verify` with it.
+
+Don't. The code belongs to the browser that requested it, so confirming it logs *that person* into your account. Type `cancel` and tell the staff. If you already confirmed one, open your website profile → Account → **Sign out everywhere**.
 
 ### Can a player brute-force a code?
 

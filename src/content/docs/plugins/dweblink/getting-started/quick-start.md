@@ -17,7 +17,7 @@ A five-minute end-to-end test of all three link types.
 /verify 123456
 ```
 
-Expected: a success message, and your Minecraft name now appears on your website profile.
+Expected: a warning that a browser wants to log in as you. Type `confirm` in chat, and you get a success message and your Minecraft name now appears on your website profile.
 
 Type a wrong code deliberately — you should get *"Wrong code. 2 attempt(s) left"*. That counter is enforced by the API, not the plugin.
 

@@ -20,7 +20,7 @@ Changes take effect on the next command. You do not need to restart to point the
 
 ## What does not reload
 
-- **Pending state.** A player who is midway through a `/discordunlink` confirmation keeps their old timeout. Codes cached for `/linkdiscord` are cleared.
+- **Pending state.** A player who is midway through a `/verify` or `/discordunlink` confirmation keeps their old timeout. Codes cached for `/linkdiscord` are cleared.
 - **The LuckPerms hook.** If LuckPerms was absent at startup, installing it later still needs a restart.
 
 ## If a reload fails
